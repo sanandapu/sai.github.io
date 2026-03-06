@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Highly Matured Memes — World News · Memes · Tech · Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --r: #ff2d55;
+    --o: #ff6b00;
+    --y: #ffd60a;
+    --g: #06d6a0;
+    --b: #118ab2;
+    --i: #7b2fff;
+    --v: #c77dff;
+    --dark: #0a0a0f;
+    --darker: #050508;
+    --card: #111118;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f0f5;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── RAINBOW STRIPE ── */
+  .rainbow-bar {
+    height: 5px;
+    background: linear-gradient(90deg,
+      var(--r) 0%, var(--o) 16.6%, var(--y) 33.3%,
+      var(--g) 50%, var(--b) 66.6%, var(--i) 83.3%, var(--v) 100%);
+    animation: shiftRainbow 4s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes shiftRainbow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* ── TOP TICKER ── */
+  .ticker-wrap {
+    background: var(--r);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .ticker-label {
+    background: var(--y);
+    color: #000;
+    padding: 0 14px;
+    margin-right: 20px;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: tickerScroll 35s linear infinite;
+  }
+  .ticker-inner span { margin-right: 60px; }
+  .ticker-inner span::before { content: "⚡ "; }
+  @keyframes tickerScroll {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: rgba(10,10,15,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 70px;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 50px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--r), var(--i));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(123,47,255,0.5);
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200%;
+    animation: logoShimmer 3s linear infinite;
+  }
+  @keyframes logoShimmer {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+  }
+  .logo-sub {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(240,240,245,0.7);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-links a.active { color: #fff; }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    border-radius: 2px;
+  }
+  .nav-links li:nth-child(1) a.active::after { background: var(--r); }
+  .nav-links li:nth-child(2) a.active::after { background: var(--o); }
+  .nav-links li:nth-child(3) a.active::after { background: var(--y); }
+  .nav-links li:nth-child(4) a.active::after { background: var(--g); }
+  .nav-links li:nth-child(5) a.active::after { background: var(--b); }
+
+  .nav-badge {
+    background: var(--r);
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+  .ig-badge {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .ig-badge:hover { opacity: 0.85; }
+  .search-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+
+  /* ── LIGHT MODE ── */
+  body.light-mode {
+    --darker: #f0f0f5;
+    --dark: #e0e0ea;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --text: #111118;
+    --muted: #666;
+    background: #f0f0f5;
+    color: #111118;
+  }
+  body.light-mode nav {
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  body.light-mode .nav-links a { color: rgba(10,10,15,0.65); }
+  body.light-mode .nav-links a:hover { background: rgba(0,0,0,0.05); color: #000; }
+  body.light-mode .search-btn { border-color: rgba(0,0,0,0.15); color: #555; }
+  body.light-mode .search-btn:hover { border-color: rgba(0,0,0,0.3); color: #000; }
+  body.light-mode .news-card,
+  body.light-mode .meme-card,
+  body.light-mode .mini-card,
+  body.light-mode .movie-info,
+  body.light-mode .sidebar-widget { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  body.light-mode .ticker-wrap { background: var(--r); }
+  body.light-mode footer { border-top: 1px solid rgba(0,0,0,0.1); }
+  body.light-mode .footer-links a { color: rgba(10,10,15,0.55); }
+  body.light-mode .footer-links a:hover { color: #000; }
+  body.light-mode .footer-bottom { color: #888; }
+  body.light-mode .cat-btn { color: #111; border-color: rgba(0,0,0,0.12); }
+  body.light-mode .cat-btn:hover { background: rgba(0,0,0,0.05); }
+  body.light-mode .social-btn { color: #333; border-color: rgba(0,0,0,0.15); }
+  body.light-mode .collab-box { background: linear-gradient(135deg, #f0e8ff, #e8f0ff); border-color: rgba(123,47,255,0.2); }
+  body.light-mode .collab-text { color: rgba(10,10,15,0.65); }
+  body.light-mode .follow-widget { background: linear-gradient(135deg, #f5eeff, #eef0ff); }
+  body.light-mode .hc1 { background: linear-gradient(135deg, #2d0050, #1a0030); }
+  body.light-mode .hc2 { background: linear-gradient(135deg, #002040, #00305a); }
+  body.light-mode .hc3 { background: linear-gradient(135deg, #1a2a00, #2a4000); }
+
+  /* ── IPHONE TOGGLE ── */
+  .theme-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .toggle-icon { font-size: 15px; user-select: none; }
+  .toggle-track {
+    width: 51px;
+    height: 31px;
+    border-radius: 50px;
+    background: #3a3a50;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.35s cubic-bezier(.4,0,.2,1);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .toggle-track.on {
+    background: #34c759;
+    box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.05), 0 0 12px rgba(52,199,89,0.4);
+  }
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1), box-shadow 0.2s;
+  }
+  .toggle-track.on .toggle-thumb {
+    transform: translateX(20px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    padding: 32px 0;
+  }
+
+  /* ── HERO ── */
+  .hero-section { margin-bottom: 32px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .label-red::before   { background: var(--r); }
+  .label-orange::before { background: var(--o); }
+  .label-yellow::before { background: var(--y); }
+  .label-green::before  { background: var(--g); }
+  .label-blue::before   { background: var(--b); }
+  .label-purple::before { background: var(--i); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 340px 200px;
+    gap: 4px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .hero-card:first-child {
+    grid-row: 1 / 3;
+  }
+  .hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .hero-card:hover .hero-bg { transform: scale(1.05); }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  .tag-red    { background: var(--r); color: #fff; }
+  .tag-orange { background: var(--o); color: #fff; }
+  .tag-yellow { background: var(--y); color: #000; }
+  .tag-green  { background: var(--g); color: #000; }
+  .tag-blue   { background: var(--b); color: #fff; }
+  .tag-purple { background: var(--i); color: #fff; }
+  .tag-violet { background: var(--v); color: #000; }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+  .hero-card:first-child .hero-title { font-size: 36px; }
+  .hero-card:not(:first-child) .hero-title { font-size: 22px; }
+  .hero-meta { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+
+  /* Placeholder colored hero cards */
+  .hc1 { background: linear-gradient(135deg, #1a0030 0%, #0d001a 100%); }
+  .hc2 { background: linear-gradient(135deg, #001a2c 0%, #000d18 100%); }
+  .hc3 { background: linear-gradient(135deg, #1a1a00 0%, #0d0d00 100%); }
+
+  .hero-emoji {
+    font-size: 80px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    opacity: 0.3;
+    filter: blur(1px);
+  }
+  .hero-card:not(:first-child) .hero-emoji { font-size: 50px; transform: translate(-50%, -55%); }
+
+  /* ── NEWS CARDS GRID ── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+  }
+  .news-card:nth-child(3n+1):hover { box-shadow: 0 12px 40px rgba(255,45,85,0.2); }
+  .news-card:nth-child(3n+2):hover { box-shadow: 0 12px 40px rgba(17,138,178,0.2); }
+  .news-card:nth-child(3n+3):hover { box-shadow: 0 12px 40px rgba(6,214,160,0.2); }
+
+  .news-card-thumb {
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+  }
+  .nc-bg1 { background: linear-gradient(135deg, #1a0010, #3d0020); }
+  .nc-bg2 { background: linear-gradient(135deg, #001020, #00253d); }
+  .nc-bg3 { background: linear-gradient(135deg, #001a10, #003320); }
+  .nc-bg4 { background: linear-gradient(135deg, #1a1000, #332000); }
+  .nc-bg5 { background: linear-gradient(135deg, #0a001a, #1a0033); }
+  .nc-bg6 { background: linear-gradient(135deg, #001515, #002828); }
+
+  .news-card-body { padding: 16px; }
+  .news-card-tag { margin-bottom: 8px; }
+  .news-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .news-card-meta { font-size: 11px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+
+  /* ── MEME STRIP ── */
+  .meme-strip-wrap {
+    margin-bottom: 40px;
+  }
+  .meme-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .meme-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+  .meme-card:hover { transform: scale(1.03); }
+  .meme-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+  .mb1 { background: linear-gradient(135deg, #ff006620, #ff006650); border-bottom: 3px solid var(--r); }
+  .mb2 { background: linear-gradient(135deg, #ff6b0020, #ff6b0050); border-bottom: 3px solid var(--o); }
+  .mb3 { background: linear-gradient(135deg, #ffd60a20, #ffd60a50); border-bottom: 3px solid var(--y); }
+  .mb4 { background: linear-gradient(135deg, #06d6a020, #06d6a050); border-bottom: 3px solid var(--g); }
+  .meme-card-body { padding: 12px; }
+  .meme-card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .meme-stats { font-size: 11px; color: var(--muted); display: flex; gap: 10px; }
+  .meme-stat { display: flex; align-items: center; gap: 4px; }
+
+  /* ── TECH & SCIENCE ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+  .mini-list { display: flex; flex-direction: column; gap: 12px; }
+  .mini-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .mini-card:hover { border-color: rgba(255,255,255,0.18); }
+  .mini-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .mi-tech { background: linear-gradient(135deg, #001a30, #002d50); }
+  .mi-sci  { background: linear-gradient(135deg, #001a10, #003320); }
+  .mini-info {}
+  .mini-tag { margin-bottom: 4px; }
+  .mini-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+  .mini-meta { font-size: 11px; color: var(--muted); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {}
+
+  .sidebar-widget {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .widget-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Follow widget */
+  .follow-widget {
+    background: linear-gradient(135deg, #1a0025, #000d1a);
+    border: 1px solid rgba(123,47,255,0.3);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .follow-widget::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(255,45,85,0.05), rgba(123,47,255,0.1), rgba(17,138,178,0.05));
+  }
+  .follow-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .follow-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--r), var(--i));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .follow-followers {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .follow-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; position: relative; z-index: 1; }
+  .follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    position: relative;
+    z-index: 1;
+    border: none;
+    cursor: pointer;
+  }
+  .follow-btn:hover { opacity: 0.9; transform: scale(1.03); }
+
+  /* Trending */
+  .trending-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .trending-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .trending-item:hover { opacity: 0.8; }
+  .trending-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    min-width: 32px;
+    opacity: 0.3;
+  }
+  .ti1 .trending-num { color: var(--r); opacity: 1; }
+  .ti2 .trending-num { color: var(--o); opacity: 0.8; }
+  .ti3 .trending-num { color: var(--y); opacity: 0.7; }
+  .trending-info {}
+  .trending-tag { margin-bottom: 4px; }
+  .trending-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .trending-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* Categories */
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cat-btn {
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: none;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .cat-btn:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
+  .cat-btn span { font-size: 18px; }
+
+  /* Collab */
+  .collab-box {
+    background: linear-gradient(135deg, #0d0020, #000d20);
+    border: 1px solid rgba(199,125,255,0.3);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .collab-box::before {
+    content: '🤝';
+    font-size: 60px;
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    opacity: 0.15;
+  }
+  .collab-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--v);
+    margin-bottom: 8px;
+  }
+  .collab-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .collab-btn {
+    background: linear-gradient(135deg, var(--i), var(--v));
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .collab-btn:hover { opacity: 0.85; }
+
+  /* ── MOVIES ROW ── */
+  .movies-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .movie-card {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s;
+    position: relative;
+  }
+  .movie-card:hover { transform: translateY(-6px); }
+  .movie-poster {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    position: relative;
+  }
+  .mp1 { background: linear-gradient(135deg, #1a0010, #4a001a); }
+  .mp2 { background: linear-gradient(135deg, #001020, #003050); }
+  .mp3 { background: linear-gradient(135deg, #0a1a00, #1a3300); }
+  .mp4 { background: linear-gradient(135deg, #1a1000, #402800); }
+  .mp5 { background: linear-gradient(135deg, #0a001a, #20004a); }
+  .movie-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--r);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .movie-info {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 12px;
+  }
+  .movie-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .movie-genre { font-size: 11px; color: var(--muted); }
+  .movie-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--y); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 24px;
+    margin-top: 20px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+  .footer-brand .logo-main { font-size: 26px; }
+  .footer-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 12px 0 20px;
+    max-width: 280px;
+  }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: none;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .footer-col h4 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(240,240,245,0.65);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-rainbow {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    margin-bottom: 32px;
+    opacity: 0.5;
+  }
+
+  /* ── BREAKING BANNER ── */
+  .breaking-banner {
+    background: linear-gradient(90deg, var(--r) 0%, #c20030 100%);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,45,85,0.4); }
+    50%       { box-shadow: 0 0 40px rgba(255,45,85,0.8); }
+  }
+  .breaking-label {
+    background: #fff;
+    color: var(--r);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .breaking-text { font-size: 14px; font-weight: 600; line-height: 1.3; }
+
+  /* ── SECTION DIVIDER ── */
+  .sec-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .sec-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .sec-divider-more {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .sec-divider-more:hover { color: #fff; }
+
+  /* Active nav */
+  .nav-links .active { color: #fff; }
+
+  /* Scroll fade-in */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.1s; }
+  .fade-in:nth-child(3) { animation-delay: 0.15s; }
+  .fade-in:nth-child(4) { animation-delay: 0.2s; }
+  .fade-in:nth-child(5) { animation-delay: 0.25s; }
+  .fade-in:nth-child(6) { animation-delay: 0.3s; }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — TABLET & MOBILE
+  ══════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .follow-widget { grid-column: 1 / -1; }
+    nav { padding: 0 20px; }
+    .logo-sub { display: none; }
+    .nav-links { gap: 2px; }
+    .nav-links a { font-size: 11px; padding: 7px 10px; }
+    .hero-grid { grid-template-rows: 300px 180px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+    .logo-wrap { margin-right: auto; }
+    .logo-main { font-size: 17px; }
+    .logo-icon { width: 36px; height: 36px; font-size: 18px; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; gap: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { font-size: 11px; padding: 6px 10px; white-space: nowrap; }
+    .nav-right { gap: 8px; }
+    .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .hero-card:first-child { grid-row: auto; min-height: 280px; }
+    .hero-card:not(:first-child) { min-height: 180px; }
+    .hero-card:first-child .hero-title { font-size: 24px; }
+    .news-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .meme-strip { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .movies-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .movies-row .movie-card:last-child { display: none; }
+    .layout { gap: 20px; padding: 20px 0; }
+    .container { padding: 0 14px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .follow-widget { grid-column: auto; }
+    .breaking-banner { padding: 12px 14px; gap: 10px; }
+    .breaking-text { font-size: 13px; }
+  }
+
+  @media (max-width: 480px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .meme-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .movies-row { grid-template-columns: 1fr 1fr; }
+    .hero-card:first-child { min-height: 240px; }
+    .hero-card:first-child .hero-title { font-size: 20px; }
+    .hero-card:not(:first-child) .hero-title { font-size: 16px; }
+    .two-col { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .ticker-wrap { font-size: 11px; }
+    .section-label { font-size: 10px; }
+    .logo-main { font-size: 15px; }
+    .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+  }
+
+
+  /* ── HAMBURGER BUTTON ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    background: none;
+    z-index: 1100;
+    flex-shrink: 0;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background: var(--text);
+    border-radius: 3px;
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  /* ── OVERLAY ── */
+  .panel-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1099;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .panel-overlay.visible { opacity: 1; }
+
+  /* ── SIDE PANEL ── */
+  .side-panel {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 300px;
+    background: #0c0c14;
+    z-index: 1100;
+    transform: translateX(-100%);
+    transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: 4px 0 40px rgba(0,0,0,0.6);
+  }
+  .side-panel.open { transform: translateX(0); }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #08080f;
+    flex-shrink: 0;
+  }
+  .panel-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .panel-logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--r), var(--i));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .panel-logo-text {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 18px; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; background-size: 200%;
+  }
+  .panel-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer; padding: 4px;
+    transition: color 0.2s;
+  }
+  .panel-close:hover { color: #fff; }
+
+  /* Rainbow stripe inside panel */
+  .panel-rainbow {
+    height: 3px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    flex-shrink: 0;
+  }
+
+  .panel-nav {
+    list-style: none;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .panel-nav li a {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 22px;
+    text-decoration: none;
+    color: rgba(240,240,245,0.85);
+    font-weight: 600; font-size: 15px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .panel-nav li a:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+  }
+  .panel-nav li a.panel-active {
+    border-left-color: var(--r);
+    color: #fff;
+    background: rgba(255,45,85,0.08);
+  }
+  .panel-nav li a .pn-icon { font-size: 20px; width: 26px; text-align: center; }
+  .panel-nav li a .pn-badge {
+    margin-left: auto;
+    background: var(--r); color: #fff;
+    font-size: 9px; font-weight: 700; padding: 2px 7px;
+    border-radius: 20px; letter-spacing: 0.5px;
+  }
+
+  /* Social dropdown in panel */
+  .panel-social-section {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .panel-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--muted);
+    padding: 0 22px 10px;
+  }
+  .panel-social-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 22px;
+    cursor: pointer; transition: background 0.2s;
+    text-decoration: none;
+  }
+  .panel-social-item:hover { background: rgba(255,255,255,0.05); }
+  .psi-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .psi-ig   { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .psi-fb   { background: #1877f2; }
+  .psi-yt   { background: #ff0000; }
+  .psi-x    { background: #000; border: 1px solid #333; }
+  .psi-th   { background: linear-gradient(135deg,#000,#333); border: 1px solid #444; }
+  .psi-li   { background: #0a66c2; }
+  .psi-sc   { background: linear-gradient(135deg,#fffc00,#ffef00); }
+  .psi-info { flex: 1; }
+  .psi-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .psi-count {
+    font-size: 11px; font-weight: 700;
+    margin-top: 1px;
+  }
+  .psi-count.ig-count  { color: #e6683c; }
+  .psi-count.fb-count  { color: #1877f2; }
+  .psi-count.yt-count  { color: #ff0000; }
+  .psi-count.x-count   { color: #aaa; }
+  .psi-count.th-count  { color: #aaa; }
+  .psi-count.li-count  { color: #0a66c2; }
+  .psi-count.sc-count  { color: #f5c518; }
+  .psi-follow-btn {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  body.light-mode .psi-name { color: #111; }
+  body.light-mode .side-panel { background: #f8f8fc; }
+  body.light-mode .panel-header { background: #fff; }
+  body.light-mode .panel-nav li a { color: rgba(10,10,15,0.75); }
+  body.light-mode .panel-nav li a:hover { background: rgba(0,0,0,0.04); color: #000; }
+  body.light-mode .panel-nav li a.panel-active { background: rgba(255,45,85,0.06); }
+  body.light-mode .panel-close { color: #666; }
+
+  /* Panel footer area */
+  .panel-footer-area {
+    padding: 16px 22px;
+    margin-top: auto;
+  }
+  .panel-theme-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .panel-theme-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+  /* Show hamburger on mobile */
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links  { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Rainbow bar -->
+<div class="rainbow-bar"></div>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <span class="ticker-label">LIVE</span>
+  <div class="ticker-inner">
+    <span>Scientists discover new Earth-like planet 40 light-years away</span>
+    <span>OpenAI announces GPT-5 with unprecedented reasoning capabilities</span>
+    <span>World leaders summit on climate crisis underway in Geneva</span>
+    <span>SpaceX Starship completes first crewed lunar flyby mission</span>
+    <span>Hollywood writers strike enters third week with no deal in sight</span>
+    <span>Apple Vision Pro 2 leaked specs suggest holographic display</span>
+    <span>WHO declares new viral outbreak a global health concern</span>
+    <span>Bitcoin breaks $200K milestone for the first time in history</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<!-- Side Panel Overlay -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+
+<!-- Side Panel -->
+<aside class="side-panel" id="sidePanel">
+  <div class="panel-header">
+    <a href="index.html" class="panel-logo">
+      <div class="panel-logo-icon">🔥</div>
+      <span class="panel-logo-text">HMM</span>
+    </a>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-rainbow"></div>
+
+  <!-- Nav links — News first -->
+  <ul class="panel-nav">
+    <li><a href="hmm-news.html" class="panel-active"><span class="pn-icon">🌍</span> World News</a></li>
+    <li><a href="index.html"><span class="pn-icon">🏠</span> Home</a></li>
+    <li><a href="#"><span class="pn-icon">😂</span> Memes <span class="pn-badge">HOT</span></a></li>
+    <li><a href="#"><span class="pn-icon">🎬</span> Movies</a></li>
+    <li><a href="#"><span class="pn-icon">🔬</span> Science</a></li>
+    <li><a href="#"><span class="pn-icon">💻</span> Tech</a></li>
+    <li><a href="mailto:highlymaturedmemes@gmail.com?subject=Collab%20Request"><span class="pn-icon">🤝</span> Collab</a></li>
+  </ul>
+
+  <!-- Social Media -->
+  <div class="panel-social-section">
+    <div class="panel-section-label">Follow Us</div>
+
+    <a href="https://instagram.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-ig">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">Instagram</div>
+        <div class="psi-count ig-count">390K Followers</div>
+      </div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+
+    <a href="https://facebook.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-fb">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">Facebook</div>
+        <div class="psi-count fb-count">100K Followers</div>
+      </div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+
+    <a href="https://youtube.com/@highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-yt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">YouTube</div>
+        <div class="psi-count yt-count">Subscribe</div>
+      </div>
+      <span class="psi-follow-btn">Subscribe</span>
+    </a>
+
+    <a href="https://x.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-x">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">X (Twitter)</div>
+        <div class="psi-count x-count">Follow us</div>
+      </div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+
+    <a href="https://threads.net/@highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-th">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.028-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.312-.883-2.378-.887h-.018c-.852 0-1.676.228-2.396.657-.613.365-1.089.878-1.375 1.479l-1.809-.766c.419-.988 1.118-1.82 2.004-2.41 1.01-.674 2.182-1.02 3.576-1.02h.023c1.596.006 2.86.484 3.758 1.42 1.01 1.052 1.502 2.638 1.485 4.713a7.54 7.54 0 0 1 1.036.748c1.143.998 1.86 2.416 2.013 4.08.201 2.188-.38 4.195-1.628 5.507-1.62 1.706-3.951 2.57-6.93 2.594z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">Threads</div>
+        <div class="psi-count th-count">20K Followers</div>
+      </div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+
+    <a href="https://linkedin.com/company/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-li">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">LinkedIn</div>
+        <div class="psi-count li-count">Connect</div>
+      </div>
+      <span class="psi-follow-btn">Connect</span>
+    </a>
+
+    <a href="https://snapchat.com/add/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-sc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="black"><path d="M12.017 0C8.396 0 8.025.015 6.787.073c-1.236.058-2.08.258-2.82.549a5.69 5.69 0 0 0-2.057 1.337A5.69 5.69 0 0 0 .573 4.016C.282 4.756.082 5.6.024 6.836-.034 8.074 0 8.445 0 12.066c0 3.622.015 3.993.073 5.231.058 1.236.258 2.08.549 2.82a5.69 5.69 0 0 0 1.337 2.057 5.69 5.69 0 0 0 2.057 1.337c.74.291 1.584.491 2.82.549 1.238.058 1.609.073 5.231.073 3.622 0 3.993-.015 5.231-.073 1.236-.058 2.08-.258 2.82-.549a5.69 5.69 0 0 0 2.057-1.337 5.69 5.69 0 0 0 1.337-2.057c.291-.74.491-1.584.549-2.82.058-1.238.073-1.609.073-5.231 0-3.622-.015-3.993-.073-5.231-.058-1.236-.258-2.08-.549-2.82a5.69 5.69 0 0 0-1.337-2.057A5.69 5.69 0 0 0 20.068.622C19.328.331 18.484.131 17.248.073 16.01.015 15.639 0 12.017 0zm0 2.164c3.563 0 3.985.014 5.39.078 1.3.059 2.006.276 2.476.458.622.242 1.066.531 1.532.997.466.466.755.91.997 1.532.182.47.399 1.176.458 2.476.064 1.405.078 1.827.078 5.39 0 3.563-.014 3.985-.078 5.39-.059 1.3-.276 2.006-.458 2.476a4.134 4.134 0 0 1-.997 1.532 4.134 4.134 0 0 1-1.532.997c-.47.182-1.176.399-2.476.458-1.405.064-1.827.078-5.39.078-3.563 0-3.985-.014-5.39-.078-1.3-.059-2.006-.276-2.476-.458a4.134 4.134 0 0 1-1.532-.997 4.134 4.134 0 0 1-.997-1.532c-.182-.47-.399-1.176-.458-2.476C2.178 16.05 2.164 15.63 2.164 12.066c0-3.563.014-3.985.078-5.39.059-1.3.276-2.006.458-2.476.242-.622.531-1.066.997-1.532a4.134 4.134 0 0 1 1.532-.997c.47-.182 1.176-.399 2.476-.458 1.405-.064 1.827-.078 5.39-.078z"/></svg>
+      </div>
+      <div class="psi-info">
+        <div class="psi-name">Snapchat</div>
+        <div class="psi-count sc-count">10K Followers</div>
+      </div>
+      <span class="psi-follow-btn">Add</span>
+    </a>
+  </div>
+
+  <!-- Panel footer: theme toggle -->
+  <div class="panel-footer-area">
+    <div class="panel-theme-row">
+      <span class="panel-theme-label">🌙 Dark / ☀️ Light Mode</span>
+      <div class="toggle-track" id="themeTogglePanel" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumbPanel"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<nav>
+  <a href="#" class="logo-wrap">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      <span class="logo-main">Highly Matured Memes</span>
+      <span class="logo-sub">390K Strong · World News · Memes · Tech · Science</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">🏠 Home</a></li>
+    <li><a href="#">😂 Memes <span class="nav-badge">HOT</span></a></li>
+    <li><a href="hmm-news.html">🌍 News</a></li>
+    <li><a href="#">🎬 Movies</a></li>
+    <li><a href="/cdn-cgi/l/email-protection#274f4e404f4b5e4a4653525542434a424a425467404a464e4b0944484a185452454d4244531a64484b4b464502151775425652425453">🤝 Collab</a></li>
+    <li><a href="#">🔬 Science</a></li>
+    <li><a href="#">💻 Tech</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="togglePanel()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-right">
+    <button class="search-btn">🔍</button>
+    <div class="theme-toggle-wrap" title="Toggle Light / Dark Mode">
+      <span class="toggle-icon">🌙</span>
+      <div class="toggle-track" id="themeToggle" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumb"></div>
+      </div>
+      <span class="toggle-icon">☀️</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+  <div class="layout">
+
+    <!-- LEFT / MAIN -->
+    <main>
+
+      <!-- Breaking banner -->
+      <div class="breaking-banner fade-in">
+        <span class="breaking-label">BREAKING</span>
+        <span class="breaking-text">Major AI lab announces human-level AGI breakthrough — governments worldwide issue emergency response plans 🤖</span>
+      </div>
+
+      <!-- Hero section -->
+      <section class="hero-section fade-in">
+        <div class="section-label label-red" style="color:var(--r)">Top Stories</div>
+        <div class="hero-grid">
+          <div class="hero-card hc1">
+            <div class="hero-emoji">🌍</div>
+            <div class="hero-overlay">
+              <div class="hero-tag tag-red">World News</div>
+              <div class="hero-title">Global Climate Emergency: 50 Nations Sign Historic Zero-Carbon Treaty at Emergency Summit</div>
+              <div class="hero-meta">2 hours ago &nbsp;·&nbsp; 48.2K views</div>
+            </div>
+          </div>
+          <div class="hero-card hc2">
+            <div class="hero-emoji">🤖</div>
+            <div class="hero-overlay">
+              <div class="hero-tag tag-blue">Tech</div>
+              <div class="hero-title">AI Now Codes Better Than 99.9% of Humans — Developers React</div>
+              <div class="hero-meta">5 hours ago &nbsp;·&nbsp; 31.7K views</div>
+            </div>
+          </div>
+          <div class="hero-card hc3">
+            <div class="hero-emoji">😂</div>
+            <div class="hero-overlay">
+              <div class="hero-tag tag-yellow">Memes</div>
+              <div class="hero-title">This Week's Top 10 Memes That Broke the Internet</div>
+              <div class="hero-meta">1 hour ago &nbsp;·&nbsp; 120K views</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest News -->
+      <section style="margin-bottom: 40px;">
+        <div class="sec-divider">
+          <div class="section-label label-orange" style="color:var(--o); margin-bottom:0">Latest News</div>
+          <div class="sec-divider-line"></div>
+          <span class="sec-divider-more">See All →</span>
+        </div>
+        <div class="news-grid">
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg1">🚀</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-red" style="font-size:9px">Science</span></div>
+              <div class="news-card-title">NASA Confirms Water Ice Deposits Found in Martian Polar Regions</div>
+              <div class="news-card-meta"><span>3h ago</span><div class="dot"></div><span>22.1K views</span></div>
+            </div>
+          </div>
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg2">💡</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-blue" style="font-size:9px">Tech</span></div>
+              <div class="news-card-title">Meta's New Holographic Glasses Replace Smartphones Entirely</div>
+              <div class="news-card-meta"><span>5h ago</span><div class="dot"></div><span>18.9K views</span></div>
+            </div>
+          </div>
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg3">🌿</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-green" style="font-size:9px">World</span></div>
+              <div class="news-card-title">Amazon Rainforest Recovery Exceeds All Projections, Scientists Stunned</div>
+              <div class="news-card-meta"><span>7h ago</span><div class="dot"></div><span>14.4K views</span></div>
+            </div>
+          </div>
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg4">⚡</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-orange" style="font-size:9px">Tech</span></div>
+              <div class="news-card-title">Tesla's New Solid-State Battery Charges to 100% in Under 5 Minutes</div>
+              <div class="news-card-meta"><span>9h ago</span><div class="dot"></div><span>35.6K views</span></div>
+            </div>
+          </div>
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg5">🧬</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-purple" style="font-size:9px">Science</span></div>
+              <div class="news-card-title">CRISPR Gene Therapy Cures Rare Genetic Disorder in Clinical Trial First</div>
+              <div class="news-card-meta"><span>11h ago</span><div class="dot"></div><span>28.3K views</span></div>
+            </div>
+          </div>
+          <div class="news-card fade-in">
+            <div class="news-card-thumb nc-bg6">🌊</div>
+            <div class="news-card-body">
+              <div class="news-card-tag"><span class="hero-tag tag-green" style="font-size:9px">World</span></div>
+              <div class="news-card-title">Pacific Ocean Plastic Cleanup Removes Record 200,000 Tons in One Year</div>
+              <div class="news-card-meta"><span>13h ago</span><div class="dot"></div><span>19.8K views</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meme Section -->
+      <section class="meme-strip-wrap">
+        <div class="sec-divider">
+          <div class="section-label label-yellow" style="color:var(--y); margin-bottom:0">🔥 Trending Memes</div>
+          <div class="sec-divider-line"></div>
+          <span class="sec-divider-more">All Memes →</span>
+        </div>
+        <div class="meme-strip">
+          <div class="meme-card fade-in">
+            <div class="meme-thumb mb1">💀</div>
+            <div class="meme-card-body">
+              <div class="meme-card-title">When AI replaces your job but you use AI to get a new job</div>
+              <div class="meme-stats">
+                <span class="meme-stat">❤️ 48.2K</span>
+                <span class="meme-stat">🔁 12.1K</span>
+              </div>
+            </div>
+          </div>
+          <div class="meme-card fade-in">
+            <div class="meme-thumb mb2">🤡</div>
+            <div class="meme-card-body">
+              <div class="meme-card-title">Politicians explaining crypto to their grandma</div>
+              <div class="meme-stats">
+                <span class="meme-stat">❤️ 39.7K</span>
+                <span class="meme-stat">🔁 8.4K</span>
+              </div>
+            </div>
+          </div>
+          <div class="meme-card fade-in">
+            <div class="meme-thumb mb3">😭</div>
+            <div class="meme-card-body">
+              <div class="meme-card-title">Every senior dev seeing a junior's first PR</div>
+              <div class="meme-stats">
+                <span class="meme-stat">❤️ 55.1K</span>
+                <span class="meme-stat">🔁 21.3K</span>
+              </div>
+            </div>
+          </div>
+          <div class="meme-card fade-in">
+            <div class="meme-thumb mb4">🧠</div>
+            <div class="meme-card-body">
+              <div class="meme-card-title">Scientists finding evidence of multiverse vs flat earthers</div>
+              <div class="meme-stats">
+                <span class="meme-stat">❤️ 62.8K</span>
+                <span class="meme-stat">🔁 18.9K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech & Science two col -->
+      <div class="two-col">
+        <!-- Tech -->
+        <section>
+          <div class="sec-divider">
+            <div class="section-label label-blue" style="color:var(--b); margin-bottom:0">💻 Tech</div>
+            <div class="sec-divider-line"></div>
+          </div>
+          <div class="mini-list">
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-tech">🤖</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-blue" style="font-size:9px">AI</span></div>
+                <div class="mini-title">Google Gemini Ultra 3 Achieves Perfect Score on All Benchmark Tests</div>
+                <div class="mini-meta">4h ago · 22K views</div>
+              </div>
+            </div>
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-tech">📱</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-blue" style="font-size:9px">Gadgets</span></div>
+                <div class="mini-title">Samsung Galaxy S26 Ultra Leaks: Foldable Screen, 5-Day Battery</div>
+                <div class="mini-meta">6h ago · 17K views</div>
+              </div>
+            </div>
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-tech">🔐</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-red" style="font-size:9px">Cybersecurity</span></div>
+                <div class="mini-title">Massive Data Breach Exposes 2 Billion Records From Major Cloud Provider</div>
+                <div class="mini-meta">8h ago · 41K views</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Science -->
+        <section>
+          <div class="sec-divider">
+            <div class="section-label label-green" style="color:var(--g); margin-bottom:0">🔬 Science</div>
+            <div class="sec-divider-line"></div>
+          </div>
+          <div class="mini-list">
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-sci">🌌</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-green" style="font-size:9px">Space</span></div>
+                <div class="mini-title">James Webb Telescope Captures Most Distant Galaxy Ever Observed</div>
+                <div class="mini-meta">2h ago · 30K views</div>
+              </div>
+            </div>
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-sci">🧬</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-green" style="font-size:9px">Biology</span></div>
+                <div class="mini-title">Scientists Successfully Regrow Human Tooth Enamel Using Protein Gel</div>
+                <div class="mini-meta">5h ago · 25K views</div>
+              </div>
+            </div>
+            <div class="mini-card fade-in">
+              <div class="mini-icon mi-sci">⚛️</div>
+              <div class="mini-info">
+                <div class="mini-tag"><span class="hero-tag tag-purple" style="font-size:9px">Physics</span></div>
+                <div class="mini-title">MIT Achieves Room-Temperature Superconductivity in New Compound</div>
+                <div class="mini-meta">10h ago · 19K views</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Movies Row -->
+      <section>
+        <div class="sec-divider">
+          <div class="section-label label-purple" style="color:var(--v); margin-bottom:0">🎬 Movies & Pop Culture</div>
+          <div class="sec-divider-line"></div>
+          <span class="sec-divider-more">All Movies →</span>
+        </div>
+        <div class="movies-row">
+          <div class="movie-card fade-in">
+            <div class="movie-poster mp1">
+              🦸
+              <span class="movie-badge">NEW</span>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Avengers: Singularity</div>
+              <div class="movie-genre">Action · Sci-Fi</div>
+              <div class="movie-rating">⭐ 9.2</div>
+            </div>
+          </div>
+          <div class="movie-card fade-in">
+            <div class="movie-poster mp2">
+              👽
+              <span class="movie-badge" style="background:var(--b)">WATCH</span>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">First Contact</div>
+              <div class="movie-genre">Sci-Fi · Thriller</div>
+              <div class="movie-rating">⭐ 8.7</div>
+            </div>
+          </div>
+          <div class="movie-card fade-in">
+            <div class="movie-poster mp3">
+              🐉
+              <span class="movie-badge" style="background:var(--g); color:#000">HOT</span>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Dragon Chronicles</div>
+              <div class="movie-genre">Fantasy · Epic</div>
+              <div class="movie-rating">⭐ 8.9</div>
+            </div>
+          </div>
+          <div class="movie-card fade-in">
+            <div class="movie-poster mp4">
+              🔥
+              <span class="movie-badge" style="background:var(--o)">BUZZ</span>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Inferno Protocol</div>
+              <div class="movie-genre">Action · Crime</div>
+              <div class="movie-rating">⭐ 7.8</div>
+            </div>
+          </div>
+          <div class="movie-card fade-in">
+            <div class="movie-poster mp5">
+              🌀
+              <span class="movie-badge" style="background:var(--i)">VIRAL</span>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">The Multiverse</div>
+              <div class="movie-genre">Sci-Fi · Mind-Bend</div>
+              <div class="movie-rating">⭐ 9.0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Follow -->
+      <div class="sidebar-widget follow-widget">
+        <div class="follow-avatar">😂</div>
+        <div class="follow-name">Highly Matured Memes</div>
+        <div class="follow-followers">390,000</div>
+        <div class="follow-sub">Instagram Followers · Growing Daily 🚀</div>
+        <a href="https://instagram.com/highlymaturedmemes" target="_blank" class="follow-btn">📸 Follow on Instagram</a>
+      </div>
+
+      <!-- Trending -->
+      <div class="sidebar-widget">
+        <div class="widget-title">🔥 <span>Trending Now</span></div>
+        <ul class="trending-list">
+          <li class="trending-item ti1">
+            <span class="trending-num">01</span>
+            <div class="trending-info">
+              <div class="trending-tag"><span class="hero-tag tag-red" style="font-size:9px">Memes</span></div>
+              <div class="trending-title">AI took my job so I made a meme about it</div>
+              <div class="trending-meta">120K views · 2h ago</div>
+            </div>
+          </li>
+          <li class="trending-item ti2">
+            <span class="trending-num">02</span>
+            <div class="trending-info">
+              <div class="trending-tag"><span class="hero-tag tag-blue" style="font-size:9px">Tech</span></div>
+              <div class="trending-title">Apple reveals AR glasses that project full holograms</div>
+              <div class="trending-meta">88K views · 4h ago</div>
+            </div>
+          </li>
+          <li class="trending-item ti3">
+            <span class="trending-num">03</span>
+            <div class="trending-info">
+              <div class="trending-tag"><span class="hero-tag tag-green" style="font-size:9px">Science</span></div>
+              <div class="trending-title">New study: laughing at memes reduces stress by 40%</div>
+              <div class="trending-meta">67K views · 6h ago</div>
+            </div>
+          </li>
+          <li class="trending-item">
+            <span class="trending-num">04</span>
+            <div class="trending-info">
+              <div class="trending-tag"><span class="hero-tag tag-orange" style="font-size:9px">World</span></div>
+              <div class="trending-title">UN agrees on first-ever global internet freedom charter</div>
+              <div class="trending-meta">54K views · 8h ago</div>
+            </div>
+          </li>
+          <li class="trending-item">
+            <span class="trending-num">05</span>
+            <div class="trending-info">
+              <div class="trending-tag"><span class="hero-tag tag-purple" style="font-size:9px">Movies</span></div>
+              <div class="trending-title">Avengers Singularity trailer breaks record 200M views in 24h</div>
+              <div class="trending-meta">43K views · 10h ago</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-widget">
+        <div class="widget-title">📂 <span>Categories</span></div>
+        <div class="cat-grid">
+          <button class="cat-btn"><span>😂</span> Memes</button>
+          <button class="cat-btn"><span>🌍</span> World News</button>
+          <button class="cat-btn"><span>💻</span> Tech</button>
+          <button class="cat-btn"><span>🔬</span> Science</button>
+          <button class="cat-btn"><span>🎬</span> Movies</button>
+          <button class="cat-btn"><span>🎵</span> Music</button>
+          <button class="cat-btn"><span>🏆</span> Sports</button>
+          <button class="cat-btn"><span>🎮</span> Gaming</button>
+        </div>
+      </div>
+
+      <!-- Social Media Widget -->
+      <div class="sidebar-widget">
+        <div class="widget-title">📱 <span>Follow Us</span></div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+
+          <a href="https://instagram.com/highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">Instagram</div><div style="font-size:11px;font-weight:700;color:#e6683c;">390K Followers</div></div>
+          </a>
+
+          <a href="https://facebook.com/highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1877f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">Facebook</div><div style="font-size:11px;font-weight:700;color:#1877f2;">100K Followers</div></div>
+          </a>
+
+          <a href="https://youtube.com/@highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:#ff0000;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">YouTube</div><div style="font-size:11px;color:var(--muted);">Subscribe</div></div>
+          </a>
+
+          <a href="https://x.com/highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:#000;border:1px solid #333;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">X (Twitter)</div><div style="font-size:11px;color:var(--muted);">Follow us</div></div>
+          </a>
+
+          <a href="https://threads.net/@highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#111,#333);border:1px solid #444;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.028-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.312-.883-2.378-.887h-.018c-.852 0-1.676.228-2.396.657-.613.365-1.089.878-1.375 1.479l-1.809-.766c.419-.988 1.118-1.82 2.004-2.41 1.01-.674 2.182-1.02 3.576-1.02h.023c1.596.006 2.86.484 3.758 1.42 1.01 1.052 1.502 2.638 1.485 4.713a7.54 7.54 0 0 1 1.036.748c1.143.998 1.86 2.416 2.013 4.08.201 2.188-.38 4.195-1.628 5.507-1.62 1.706-3.951 2.57-6.93 2.594z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">Threads</div><div style="font-size:11px;font-weight:700;color:#aaa;">20K Followers</div></div>
+          </a>
+
+          <a href="https://linkedin.com/company/highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:#0a66c2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">LinkedIn</div><div style="font-size:11px;color:var(--muted);">Connect</div></div>
+          </a>
+
+          <a href="https://snapchat.com/add/highlymaturedmemes" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#fffc00,#ffef00);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12.017 0C8.396 0 8.025.015 6.787.073 5.551.131 4.707.331 3.967.622a5.69 5.69 0 0 0-2.057 1.337A5.69 5.69 0 0 0 .573 4.016C.282 4.756.082 5.6.024 6.836-.034 8.074 0 8.445 0 12.066c0 3.622.015 3.993.073 5.231.058 1.236.258 2.08.549 2.82a5.69 5.69 0 0 0 1.337 2.057 5.69 5.69 0 0 0 2.057 1.337c.74.291 1.584.491 2.82.549 1.238.058 1.609.073 5.231.073 3.622 0 3.993-.015 5.231-.073 1.236-.058 2.08-.258 2.82-.549a5.69 5.69 0 0 0 2.057-1.337 5.69 5.69 0 0 0 1.337-2.057c.291-.74.491-1.584.549-2.82.058-1.238.073-1.609.073-5.231 0-3.622-.015-3.993-.073-5.231-.058-1.236-.258-2.08-.549-2.82a5.69 5.69 0 0 0-1.337-2.057A5.69 5.69 0 0 0 20.068.622C19.328.331 18.484.131 17.248.073 16.01.015 15.639 0 12.017 0z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">Snapchat</div><div style="font-size:11px;font-weight:700;color:#c8b400;">10K Followers</div></div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Collab -->
+      <div class="collab-box">
+        <div class="collab-title">Want to Collab? 🤝</div>
+        <div class="collab-text">Got a brand, channel, or page? Partner with 390K+ engaged followers. Let's create something viral together.</div>
+        <a href="/cdn-cgi/l/email-protection#472f2e202f2b3e2a2633323522232a222a223407202a262e2b6924282a783432252d2224337a04282b2b262562757715223632223433" class="collab-btn" style="display:inline-block; text-decoration:none;">📩 Let's Talk Collab</a>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget" style="background: linear-gradient(135deg, #001520, #000a12); border-color: rgba(17,138,178,0.3);">
+        <div class="widget-title" style="color:var(--b)">📬 <span>Daily Digest</span></div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px; line-height:1.6;">Get the top memes, news & tech drops straight to your inbox every morning.</p>
+        <input type="email" placeholder="your@email.com" style="
+          width: 100%;
+          background: rgba(255,255,255,0.05);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 10px 14px;
+          color: #fff;
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 13px;
+          margin-bottom: 10px;
+          outline: none;
+        ">
+        <button style="
+          width: 100%;
+          background: linear-gradient(90deg, var(--b), var(--i));
+          color: #fff;
+          font-weight: 700;
+          font-size: 13px;
+          padding: 10px;
+          border-radius: 8px;
+          border: none;
+          cursor: pointer;
+        ">Subscribe Free →</button>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-rainbow"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="margin-right:0; margin-bottom:12px;">
+          <div class="logo-icon">🔥</div>
+          <div class="logo-text">
+            <span class="logo-main">Highly Matured Memes</span>
+            <span class="logo-sub">390K Strong on Instagram</span>
+          </div>
+        </div>
+        <p class="footer-desc">Your daily dose of world news, viral memes, cutting-edge tech, and mind-blowing science. Where intelligence meets internet culture. 🧠🔥</p>
+        <div class="footer-socials">
+          <button class="social-btn">📸</button>
+          <button class="social-btn">🐦</button>
+          <button class="social-btn">▶️</button>
+          <button class="social-btn">🎵</button>
+          <button class="social-btn">💬</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Content</h4>
+        <ul class="footer-links">
+          <li><a href="#">😂 Memes</a></li>
+          <li><a href="#">🌍 World News</a></li>
+          <li><a href="#">💻 Tech</a></li>
+          <li><a href="#">🔬 Science</a></li>
+          <li><a href="#">🎬 Movies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#dcb4b5bbb4b0a5b1bda8a9aeb9b8b1b9b1b9af9cbbb1bdb5b0f2bfb3b1e3afa9beb6b9bfa8e19fb3b0b0bdbef9eeec8eb9ada9b9afa8">🤝 Collab</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#dbb3b2bcb3b7a2b6baafaea9bebfb6beb6bea89bbcb6bab2b7f5b8b4b6e4a8aeb9b1beb8afe69abfadbea9afb2a8b2b5bcfee9eb9eb5aaaeb2a9a2">Advertise</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#d4bcbdb3bcb8adb9b5a0a1a6b1b0b9b1b9b1a794b3b9b5bdb8fab7bbb9">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          li><a href="#">DMCA</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Highly Matured Memes. All rights reserved. Made with 🔥 for 390K legends.</span>
+      <span>World News · Memes · Tech · Science · Movies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const body = document.body;
+    const track = document.getElementById('themeToggle');
+    const isLight = body.classList.toggle('light-mode');
+    track.classList.toggle('on', isLight);
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+  (function() {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      document.body.classList.add('light-mode');
+      const track = document.getElementById('themeToggle');
+      if (track) track.classList.add('on');
+    }
+  })();
+</script>
+</body>
+</html>

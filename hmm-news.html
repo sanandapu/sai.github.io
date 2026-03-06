@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMM News — World News · Breaking · Politics · Science · Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --r: #ff2d55;
+    --o: #ff6b00;
+    --y: #ffd60a;
+    --g: #06d6a0;
+    --b: #118ab2;
+    --i: #7b2fff;
+    --v: #c77dff;
+    --dark: #0a0a0f;
+    --darker: #050508;
+    --card: #111118;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f0f5;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── LIGHT MODE ── */
+  body.light-mode {
+    --darker: #f0f0f5;
+    --dark: #e0e0ea;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --text: #111118;
+    --muted: #666;
+  }
+  body.light-mode nav { background: rgba(255,255,255,0.97); border-bottom: 1px solid rgba(0,0,0,0.08); }
+  body.light-mode .nav-links a { color: rgba(10,10,15,0.65); }
+  body.light-mode .nav-links a:hover { background: rgba(0,0,0,0.05); color: #000; }
+  body.light-mode .search-btn { border-color: rgba(0,0,0,0.15); color: #555; }
+  body.light-mode .news-masthead { background: linear-gradient(135deg, #1a0030 0%, #0d0020 100%); }
+  body.light-mode .story-card,
+  body.light-mode .side-story,
+  body.light-mode .category-pill,
+  body.light-mode .opinion-card,
+  body.light-mode .widget-box { background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,0.08); border-color: rgba(0,0,0,0.08); }
+  body.light-mode .opinion-card { background: #fff; }
+  body.light-mode .widget-box { background: #fff; }
+  body.light-mode footer { background: #1a1a2e; }
+  body.light-mode .breaking-bar { background: var(--r); }
+  body.light-mode .cat-filter button { background: #fff; border-color: rgba(0,0,0,0.12); color: #333; }
+  body.light-mode .cat-filter button:hover,
+  body.light-mode .cat-filter button.active { color: #fff; }
+  body.light-mode .section-head h2 { color: #111; }
+  body.light-mode .story-title { color: #111; }
+  body.light-mode .story-excerpt { color: #555; }
+  body.light-mode .side-story-title { color: #111; }
+  body.light-mode .ticker-wrap { background: var(--r); }
+  body.light-mode .widget-title { color: #111; }
+  body.light-mode .trending-item-title { color: #111; }
+
+  /* ── RAINBOW TOP BAR ── */
+  .rainbow-bar {
+    height: 5px;
+    background: linear-gradient(90deg,
+      var(--r) 0%, var(--o) 16.6%, var(--y) 33.3%,
+      var(--g) 50%, var(--b) 66.6%, var(--i) 83.3%, var(--v) 100%);
+    background-size: 200% 100%;
+    animation: shiftRainbow 4s linear infinite;
+  }
+  @keyframes shiftRainbow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--r);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .ticker-label {
+    background: var(--y);
+    color: #000;
+    padding: 0 14px;
+    margin-right: 20px;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: tickerScroll 40s linear infinite;
+  }
+  .ticker-inner span { margin-right: 60px; }
+  .ticker-inner span::before { content: "⚡ "; }
+  @keyframes tickerScroll {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(10,10,15,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    height: 70px;
+    gap: 0;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 50px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--r), var(--i));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 20px rgba(123,47,255,0.5);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; background-size: 200%;
+    animation: logoShimmer 3s linear infinite;
+  }
+  @keyframes logoShimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .logo-sub { font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; flex: 1; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: rgba(240,240,245,0.7);
+    font-weight: 600; font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; padding: 8px 16px; border-radius: 8px;
+    transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    position: relative;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-links a.active { color: #fff; }
+  .nav-links a.active::after {
+    content: ''; position: absolute; bottom: -2px;
+    left: 16px; right: 16px; height: 2px; border-radius: 2px;
+    background: var(--r);
+  }
+  .nav-badge {
+    background: var(--r); color: #fff;
+    font-size: 9px; padding: 2px 6px; border-radius: 20px; font-weight: 700;
+  }
+  .nav-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .ig-badge {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff; font-size: 12px; font-weight: 700;
+    padding: 7px 14px; border-radius: 20px; text-decoration: none;
+    display: flex; align-items: center; gap: 6px; transition: opacity 0.2s;
+  }
+  .ig-badge:hover { opacity: 0.85; }
+  .search-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); width: 36px; height: 36px;
+    border-radius: 8px; cursor: pointer; font-size: 15px;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .search-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+
+  /* iPhone toggle */
+  .theme-toggle-wrap { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .toggle-icon { font-size: 15px; user-select: none; }
+  .toggle-track {
+    width: 51px; height: 31px; border-radius: 50px;
+    background: #3a3a50; position: relative; cursor: pointer;
+    transition: background 0.35s cubic-bezier(.4,0,.2,1);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.1);
+  }
+  .toggle-track.on { background: #34c759; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.05), 0 0 12px rgba(52,199,89,0.4); }
+  .toggle-thumb {
+    position: absolute; top: 2px; left: 2px;
+    width: 27px; height: 27px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .toggle-track.on .toggle-thumb { transform: translateX(20px); }
+
+  /* ── MASTHEAD ── */
+  .news-masthead {
+    background: linear-gradient(135deg, #0a0020 0%, #000a1a 50%, #0a0010 100%);
+    padding: 40px 0 30px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .news-masthead::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(255,45,85,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(123,47,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(17,138,178,0.08) 0%, transparent 60%);
+  }
+  .masthead-inner {
+    max-width: 1400px; margin: 0 auto; padding: 0 24px;
+    position: relative; z-index: 1; text-align: center;
+  }
+  .masthead-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--r);
+    margin-bottom: 12px;
+  }
+  .masthead-eyebrow::before, .masthead-eyebrow::after {
+    content: ''; width: 30px; height: 1px; background: var(--r); opacity: 0.5;
+  }
+  .masthead-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .masthead-title span {
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .masthead-tagline {
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px; font-weight: 500;
+  }
+  .masthead-date {
+    font-size: 12px; color: rgba(255,255,255,0.35);
+    margin-top: 8px; letter-spacing: 1px;
+  }
+  .masthead-rainbow {
+    height: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    margin-top: 24px; opacity: 0.6;
+  }
+
+  /* ── BREAKING BAR ── */
+  .breaking-bar {
+    background: linear-gradient(90deg, #c20020, var(--r) 40%, #c20020);
+    padding: 10px 0;
+    animation: breakingPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes breakingPulse {
+    0%,100% { box-shadow: none; }
+    50% { box-shadow: 0 4px 30px rgba(255,45,85,0.5); }
+  }
+  .breaking-inner {
+    max-width: 1400px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .breaking-pill {
+    background: #fff; color: var(--r);
+    font-size: 10px; font-weight: 800; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .breaking-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: 0.5; flex-shrink: 0; }
+  .breaking-text { font-size: 13px; font-weight: 600; color: #fff; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .news-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 36px;
+    padding: 36px 0;
+  }
+
+  /* ── CATEGORY FILTER ── */
+  .cat-filter {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .cat-filter button {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 8px 16px; border-radius: 30px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cat-filter button:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+  .cat-filter button.active { color: #fff; border-color: transparent; }
+  .cat-filter button[data-cat="all"].active    { background: var(--r); }
+  .cat-filter button[data-cat="world"].active  { background: var(--b); }
+  .cat-filter button[data-cat="tech"].active   { background: var(--i); }
+  .cat-filter button[data-cat="science"].active{ background: var(--g); color: #000; }
+  .cat-filter button[data-cat="politics"].active{ background: var(--o); }
+  .cat-filter button[data-cat="health"].active { background: var(--r); }
+  .cat-filter button[data-cat="climate"].active{ background: #2ecc71; color: #000; }
+
+  /* ── SECTION HEAD ── */
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-head h2::before {
+    content: ''; width: 5px; height: 26px;
+    border-radius: 3px; display: block;
+  }
+  .sh-red h2::before   { background: var(--r); }
+  .sh-blue h2::before  { background: var(--b); }
+  .sh-green h2::before { background: var(--g); }
+  .sh-orange h2::before{ background: var(--o); }
+  .sh-purple h2::before{ background: var(--i); }
+  .see-all {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .see-all:hover { color: #fff; }
+
+  /* ── HERO STORY ── */
+  .hero-story {
+    position: relative; border-radius: 20px; overflow: hidden;
+    margin-bottom: 24px; cursor: pointer;
+    min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end;
+    transition: transform 0.3s;
+  }
+  .hero-story:hover { transform: translateY(-3px); }
+  .hero-story-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #150030 0%, #050015 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 160px; opacity: 0.25;
+  }
+  .hero-story-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg,
+      rgba(0,0,0,0.92) 0%,
+      rgba(0,0,0,0.5) 50%,
+      rgba(0,0,0,0.1) 100%);
+  }
+  .hero-story-content {
+    position: relative; z-index: 2; padding: 32px;
+  }
+  .story-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 14px;
+  }
+  .tag-r  { background: var(--r);  color: #fff; }
+  .tag-b  { background: var(--b);  color: #fff; }
+  .tag-g  { background: var(--g);  color: #000; }
+  .tag-o  { background: var(--o);  color: #fff; }
+  .tag-i  { background: var(--i);  color: #fff; }
+  .tag-y  { background: var(--y);  color: #000; }
+  .tag-v  { background: var(--v);  color: #000; }
+  .hero-story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 900; line-height: 1.2;
+    margin-bottom: 12px; color: #fff;
+  }
+  .hero-story-excerpt { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 16px; max-width: 600px; }
+  .hero-story-meta { font-size: 12px; color: rgba(255,255,255,0.5); display: flex; gap: 14px; align-items: center; }
+  .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .read-more-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--r); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 10px 22px;
+    border-radius: 30px; text-decoration: none; border: none;
+    cursor: pointer; transition: all 0.2s; margin-top: 10px;
+  }
+  .read-more-btn:hover { opacity: 0.85; transform: translateX(3px); }
+
+  /* ── STORY GRID ── */
+  .story-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 36px;
+  }
+  .story-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .story-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .story-thumb {
+    height: 160px; display: flex; align-items: center;
+    justify-content: center; font-size: 60px; position: relative;
+    overflow: hidden;
+  }
+  .st1  { background: linear-gradient(135deg, #1a0010, #3d0022); }
+  .st2  { background: linear-gradient(135deg, #001020, #002540); }
+  .st3  { background: linear-gradient(135deg, #001a0a, #003315); }
+  .st4  { background: linear-gradient(135deg, #1a0f00, #332000); }
+  .st5  { background: linear-gradient(135deg, #0a001a, #1d0040); }
+  .st6  { background: linear-gradient(135deg, #001520, #002a38); }
+  .st7  { background: linear-gradient(135deg, #1a1500, #332900); }
+  .st8  { background: linear-gradient(135deg, #0d000a, #2a0018); }
+  .st9  { background: linear-gradient(135deg, #001a12, #003325); }
+  .st10 { background: linear-gradient(135deg, #100020, #200040); }
+
+  .thumb-glow {
+    position: absolute; inset: 0; opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+  .story-card:hover .thumb-glow { opacity: 0.7; }
+  .tg-r { background: radial-gradient(circle at center, rgba(255,45,85,0.4), transparent 70%); }
+  .tg-b { background: radial-gradient(circle at center, rgba(17,138,178,0.4), transparent 70%); }
+  .tg-g { background: radial-gradient(circle at center, rgba(6,214,160,0.4), transparent 70%); }
+  .tg-o { background: radial-gradient(circle at center, rgba(255,107,0,0.4), transparent 70%); }
+  .tg-i { background: radial-gradient(circle at center, rgba(123,47,255,0.4), transparent 70%); }
+
+  .story-body { padding: 16px; }
+  .story-title { font-size: 15px; font-weight: 700; line-height: 1.4; margin: 8px 0 8px; color: var(--text); }
+  .story-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .story-meta { font-size: 11px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+  /* ── WIDE STORY (full width) ── */
+  .wide-story {
+    display: grid; grid-template-columns: 280px 1fr;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; cursor: pointer;
+    margin-bottom: 16px; transition: transform 0.25s;
+  }
+  .wide-story:hover { transform: translateY(-3px); }
+  .wide-thumb {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 70px; position: relative;
+  }
+  .wide-body { padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+  .wide-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 8px 0 10px; }
+  .wide-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .wide-meta { font-size: 11px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+
+  /* ── OPINION / ANALYSIS ── */
+  .opinion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+  .opinion-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; cursor: pointer;
+    transition: transform 0.25s; position: relative; overflow: hidden;
+  }
+  .opinion-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px; line-height: 1; color: rgba(255,255,255,0.03);
+    position: absolute; top: -20px; left: 10px; pointer-events: none;
+  }
+  .opinion-card:hover { transform: translateY(-4px); }
+  .opinion-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 12px;
+  }
+  .oa1 { background: linear-gradient(135deg, var(--r), #800020); }
+  .oa2 { background: linear-gradient(135deg, var(--b), #004060); }
+  .oa3 { background: linear-gradient(135deg, var(--i), #3a0060); }
+  .opinion-author { font-size: 13px; font-weight: 700; }
+  .opinion-role { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .opinion-text { font-size: 14px; line-height: 1.6; color: rgba(240,240,245,0.8); font-style: italic; }
+  body.light-mode .opinion-text { color: #444; }
+  .opinion-tag { margin-top: 14px; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {}
+  .widget-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; margin-bottom: 24px;
+  }
+  .widget-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 2px;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+
+  /* Trending widget */
+  .trending-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .trending-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .trending-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .trending-item:hover { opacity: 0.75; }
+  .t-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px; line-height: 1; min-width: 28px; color: var(--border);
+  }
+  .ti-1 .t-num { color: var(--r); }
+  .ti-2 .t-num { color: var(--o); }
+  .ti-3 .t-num { color: var(--y); }
+  .trending-item-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+  .trending-item-meta { font-size: 11px; color: var(--muted); }
+
+  /* Live widget */
+  .live-feed { display: flex; flex-direction: column; gap: 0; }
+  .live-item {
+    display: flex; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid var(--border); align-items: flex-start;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .live-item:last-child { border-bottom: none; }
+  .live-item:hover { opacity: 0.75; }
+  .live-time {
+    font-size: 10px; font-weight: 700; color: var(--r);
+    white-space: nowrap; padding-top: 2px; min-width: 42px;
+    letter-spacing: 0.5px;
+  }
+  .live-text { font-size: 13px; line-height: 1.4; font-weight: 500; }
+
+  /* Newsletter */
+  .newsletter-widget {
+    background: linear-gradient(135deg, #0d0020, #000d1a);
+    border: 1px solid rgba(123,47,255,0.3);
+  }
+  .newsletter-widget .widget-title { color: var(--v); border-color: rgba(123,47,255,0.2); }
+  .nl-input {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; margin-bottom: 10px; outline: none;
+  }
+  .nl-input:focus { border-color: var(--i); }
+  .nl-btn {
+    width: 100%; background: linear-gradient(90deg, var(--i), var(--v));
+    color: #fff; font-weight: 700; font-size: 13px;
+    padding: 11px; border-radius: 8px; border: none; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .nl-btn:hover { opacity: 0.85; }
+
+  /* Follow widget */
+  .follow-widget-news {
+    background: linear-gradient(135deg, #1a0025, #000d1a);
+    border: 1px solid rgba(123,47,255,0.3);
+    text-align: center;
+  }
+  .follow-avatar-sm {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin: 0 auto 10px;
+  }
+  .follow-count { font-size: 26px; font-weight: 700; }
+  .follow-label { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  .follow-btn-sm {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    color: #fff; font-weight: 700; font-size: 13px;
+    padding: 10px 22px; border-radius: 30px; text-decoration: none;
+    transition: opacity 0.2s; border: none; cursor: pointer;
+  }
+  .follow-btn-sm:hover { opacity: 0.85; }
+
+  /* Tags cloud */
+  .tags-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-chip {
+    font-size: 12px; font-weight: 600; padding: 6px 14px;
+    border-radius: 30px; border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; transition: all 0.2s;
+    background: none;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .tag-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
+
+  /* ── PAGINATION ── */
+  .pagination {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 20px 0 40px;
+  }
+  .page-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-btn:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+  .page-btn.active { background: var(--r); border-color: var(--r); color: #fff; }
+  .page-btn.wide { width: auto; padding: 0 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070710;
+    border-top: 1px solid var(--border);
+    padding: 40px 0 24px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 32px;
+  }
+  .footer-brand .logo-main { font-size: 26px; }
+  .footer-desc {
+    font-size: 13px; color: var(--muted); line-height: 1.7;
+    margin: 12px 0 20px; max-width: 280px;
+  }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: all 0.2s; background: none;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .footer-col h4 {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px; font-weight: 600;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none; color: rgba(240,240,245,0.65);
+    font-size: 13px; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 20px;
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: 12px; color: var(--muted);
+  }
+  .footer-rainbow {
+    height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    margin-bottom: 32px; opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.6s forwards;
+  }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .fade-up:nth-child(1){animation-delay:0.05s}
+  .fade-up:nth-child(2){animation-delay:0.1s}
+  .fade-up:nth-child(3){animation-delay:0.15s}
+  .fade-up:nth-child(4){animation-delay:0.2s}
+  .fade-up:nth-child(5){animation-delay:0.25s}
+  .fade-up:nth-child(6){animation-delay:0.3s}
+
+  /* ── DIVIDER ── */
+  .rainbow-divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    border-radius: 2px; opacity: 0.3; margin: 32px 0;
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — TABLET & MOBILE
+  ══════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    .news-layout { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .widget-box:first-child { grid-column: 1 / -1; }
+    nav { padding: 0 20px; }
+    .logo-sub { display: none; }
+    .nav-links a { font-size: 11px; padding: 7px 10px; }
+    .opinion-grid { grid-template-columns: 1fr 1fr; }
+    .masthead-title { font-size: 80px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+    .logo-wrap { margin-right: auto; }
+    .logo-main { font-size: 17px; }
+    .logo-icon { width: 36px; height: 36px; font-size: 18px; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { font-size: 11px; padding: 6px 10px; white-space: nowrap; }
+    .nav-right { gap: 8px; }
+    .masthead-title { font-size: 56px; letter-spacing: 3px; }
+    .masthead-tagline { font-size: 11px; letter-spacing: 2px; }
+    .news-masthead { padding: 28px 0 22px; }
+    .hero-story { min-height: 340px; }
+    .hero-story-title { font-size: 24px; }
+    .hero-story-excerpt { font-size: 13px; display: none; }
+    .story-grid { grid-template-columns: 1fr; gap: 14px; }
+    .wide-story { grid-template-columns: 1fr; }
+    .wide-thumb { height: 160px; }
+    .opinion-grid { grid-template-columns: 1fr; }
+    .news-layout { gap: 20px; padding: 20px 0; }
+    .container { padding: 0 14px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .breaking-inner { gap: 10px; }
+    .breaking-text { font-size: 12px; }
+    .cat-filter { gap: 6px; }
+    .cat-filter button { padding: 6px 12px; font-size: 11px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .pagination { padding: 16px 0 30px; }
+  }
+
+  @media (max-width: 480px) {
+    .masthead-title { font-size: 42px; letter-spacing: 2px; }
+    .story-grid { grid-template-columns: 1fr; }
+    .hero-story { min-height: 280px; }
+    .hero-story-title { font-size: 20px; }
+    .hero-story-content { padding: 20px; }
+    .wide-story { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .opinion-grid { grid-template-columns: 1fr; }
+    .tags-cloud { gap: 6px; }
+    .page-btn { width: 34px; height: 34px; font-size: 13px; }
+  }
+
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px; border: none; background: none;
+    z-index: 1100; flex-shrink: 0;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2.5px;
+    background: var(--text); border-radius: 3px;
+    transition: all 0.35s cubic-bezier(.4,0,.2,1); transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  .panel-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65); z-index: 1099;
+    backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.3s;
+  }
+  .panel-overlay.visible { opacity: 1; }
+
+  .side-panel {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 300px;
+    background: #0c0c14; z-index: 1100;
+    transform: translateX(-100%);
+    transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column; overflow-y: auto;
+    box-shadow: 4px 0 40px rgba(0,0,0,0.6);
+  }
+  .side-panel.open { transform: translateX(0); }
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px 16px; border-bottom: 1px solid var(--border);
+    background: #08080f; flex-shrink: 0;
+  }
+  .panel-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .panel-logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--r), var(--i));
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .panel-logo-text {
+    font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; background-size: 200%;
+  }
+  .panel-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer; padding: 4px; transition: color 0.2s;
+  }
+  .panel-close:hover { color: #fff; }
+  .panel-rainbow {
+    height: 3px; flex-shrink: 0;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+  }
+  .panel-nav { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .panel-nav li a {
+    display: flex; align-items: center; gap: 14px; padding: 13px 22px;
+    text-decoration: none; color: rgba(240,240,245,0.85);
+    font-weight: 600; font-size: 15px; transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .panel-nav li a:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .panel-nav li a.panel-active { border-left-color: var(--r); color: #fff; background: rgba(255,45,85,0.08); }
+  .panel-nav li a .pn-icon { font-size: 20px; width: 26px; text-align: center; }
+  .panel-nav li a .pn-badge {
+    margin-left: auto; background: var(--r); color: #fff;
+    font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
+  }
+  .panel-social-section { padding: 16px 0; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .panel-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--muted); padding: 0 22px 10px;
+  }
+  .panel-social-item {
+    display: flex; align-items: center; gap: 14px; padding: 11px 22px;
+    cursor: pointer; transition: background 0.2s; text-decoration: none;
+  }
+  .panel-social-item:hover { background: rgba(255,255,255,0.05); }
+  .psi-logo { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .psi-ig { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .psi-fb { background: #1877f2; }
+  .psi-yt { background: #ff0000; }
+  .psi-x  { background: #000; border: 1px solid #333; }
+  .psi-th { background: linear-gradient(135deg,#000,#333); border: 1px solid #444; }
+  .psi-li { background: #0a66c2; }
+  .psi-sc { background: linear-gradient(135deg,#fffc00,#ffef00); }
+  .psi-info { flex: 1; }
+  .psi-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .psi-count { font-size: 11px; font-weight: 700; margin-top: 1px; }
+  .psi-count.ig-count { color: #e6683c; }
+  .psi-count.fb-count { color: #1877f2; }
+  .psi-count.yt-count { color: #ff0000; }
+  .psi-count.x-count  { color: #aaa; }
+  .psi-count.th-count { color: #aaa; }
+  .psi-count.li-count { color: #0a66c2; }
+  .psi-count.sc-count { color: #c8b400; }
+  .psi-follow-btn {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+  }
+  body.light-mode .psi-name { color: #111; }
+  body.light-mode .side-panel { background: #f8f8fc; }
+  body.light-mode .panel-header { background: #fff; }
+  body.light-mode .panel-nav li a { color: rgba(10,10,15,0.75); }
+  body.light-mode .panel-nav li a:hover { background: rgba(0,0,0,0.04); color: #000; }
+  body.light-mode .panel-close { color: #666; }
+  .panel-footer-area { padding: 16px 22px; margin-top: auto; }
+  .panel-theme-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-top: 1px solid var(--border);
+  }
+  .panel-theme-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links  { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Rainbow top bar -->
+<div class="rainbow-bar"></div>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <span class="ticker-label">LIVE</span>
+  <div class="ticker-inner">
+    <span>G7 Leaders agree on unified AI governance framework — details emerging</span>
+    <span>SpaceX Starship 10 completes full orbital mission, lands safely</span>
+    <span>WHO: New antibiotic-resistant strain spreading across 3 continents</span>
+    <span>Global stock markets surge on surprise Fed rate cut announcement</span>
+    <span>Scientists confirm first room-temperature superconductor independently verified</span>
+    <span>Massive solar flare expected to disrupt communications this weekend</span>
+    <span>UN votes 142-8 to establish International AI Safety Commission</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<!-- Side Panel Overlay -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+
+<!-- Side Panel -->
+<aside class="side-panel" id="sidePanel">
+  <div class="panel-header">
+    <a href="index.html" class="panel-logo">
+      <div class="panel-logo-icon">🔥</div>
+      <span class="panel-logo-text">HMM</span>
+    </a>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-rainbow"></div>
+  <ul class="panel-nav">
+    <li><a href="hmm-news.html" class="panel-active"><span class="pn-icon">🌍</span> World News</a></li>
+    <li><a href="index.html"><span class="pn-icon">🏠</span> Home</a></li>
+    <li><a href="#"><span class="pn-icon">😂</span> Memes <span class="pn-badge">HOT</span></a></li>
+    <li><a href="#"><span class="pn-icon">🎬</span> Movies</a></li>
+    <li><a href="#"><span class="pn-icon">🔬</span> Science</a></li>
+    <li><a href="#"><span class="pn-icon">💻</span> Tech</a></li>
+    <li><a href="mailto:highlymaturedmemes@gmail.com?subject=Collab%20Request"><span class="pn-icon">🤝</span> Collab</a></li>
+  </ul>
+  <div class="panel-social-section">
+    <div class="panel-section-label">Follow Us</div>
+    <a href="https://instagram.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-ig"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Instagram</div><div class="psi-count ig-count">390K Followers</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://facebook.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Facebook</div><div class="psi-count fb-count">100K Followers</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://youtube.com/@highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">YouTube</div><div class="psi-count yt-count">Subscribe</div></div>
+      <span class="psi-follow-btn">Sub</span>
+    </a>
+    <a href="https://x.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">X (Twitter)</div><div class="psi-count x-count">Follow us</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://threads.net/@highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-th"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.028-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.312-.883-2.378-.887h-.018c-.852 0-1.676.228-2.396.657-.613.365-1.089.878-1.375 1.479l-1.809-.766c.419-.988 1.118-1.82 2.004-2.41 1.01-.674 2.182-1.02 3.576-1.02h.023c1.596.006 2.86.484 3.758 1.42 1.01 1.052 1.502 2.638 1.485 4.713a7.54 7.54 0 0 1 1.036.748c1.143.998 1.86 2.416 2.013 4.08.201 2.188-.38 4.195-1.628 5.507-1.62 1.706-3.951 2.57-6.93 2.594z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Threads</div><div class="psi-count th-count">20K Followers</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://linkedin.com/company/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-li"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">LinkedIn</div><div class="psi-count li-count">Connect</div></div>
+      <span class="psi-follow-btn">Connect</span>
+    </a>
+    <a href="https://snapchat.com/add/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-sc"><svg width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12.017 0C8.396 0 8.025.015 6.787.073 5.551.131 4.707.331 3.967.622a5.69 5.69 0 0 0-2.057 1.337A5.69 5.69 0 0 0 .573 4.016C.282 4.756.082 5.6.024 6.836-.034 8.074 0 8.445 0 12.066c0 3.622.015 3.993.073 5.231.058 1.236.258 2.08.549 2.82a5.69 5.69 0 0 0 1.337 2.057 5.69 5.69 0 0 0 2.057 1.337c.74.291 1.584.491 2.82.549 1.238.058 1.609.073 5.231.073 3.622 0 3.993-.015 5.231-.073 1.236-.058 2.08-.258 2.82-.549a5.69 5.69 0 0 0 2.057-1.337 5.69 5.69 0 0 0 1.337-2.057c.291-.74.491-1.584.549-2.82.058-1.238.073-1.609.073-5.231 0-3.622-.015-3.993-.073-5.231-.058-1.236-.258-2.08-.549-2.82a5.69 5.69 0 0 0-1.337-2.057A5.69 5.69 0 0 0 20.068.622C19.328.331 18.484.131 17.248.073 16.01.015 15.639 0 12.017 0z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Snapchat</div><div class="psi-count sc-count">10K Followers</div></div>
+      <span class="psi-follow-btn">Add</span>
+    </a>
+  </div>
+  <div class="panel-footer-area">
+    <div class="panel-theme-row">
+      <span class="panel-theme-label">🌙 Dark / ☀️ Light Mode</span>
+      <div class="toggle-track" id="themeTogglePanel" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumbPanel"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<nav>
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      <span class="logo-main">Highly Matured Memes</span>
+      <span class="logo-sub">390K Strong · World News · Memes · Tech · Science</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="#">😂 Memes <span class="nav-badge">HOT</span></a></li>
+    <li><a href="hmm-news.html" class="active">🌍 News</a></li>
+    <li><a href="#">🎬 Movies</a></li>
+    <li><a href="/cdn-cgi/l/email-protection#771f1e101f1b0e1a1603020512131a121a120437101a161e1b5914181a480402151d1214034a34181b1b161552454725120602120403">🤝 Collab</a></li>
+    <li><a href="#">🔬 Science</a></li>
+    <li><a href="#">💻 Tech</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="togglePanel()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-right">
+    <button class="search-btn">🔍</button>
+    <div class="theme-toggle-wrap" title="Toggle Light / Dark Mode">
+      <span class="toggle-icon">🌙</span>
+      <div class="toggle-track" id="themeToggle" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumb"></div>
+      </div>
+      <span class="toggle-icon">☀️</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Masthead -->
+<div class="news-masthead">
+  <div class="masthead-inner">
+    <div class="masthead-eyebrow">World · Politics · Tech · Science · Climate</div>
+    <div class="masthead-title">HMM <span>News</span></div>
+    <div class="masthead-tagline">Informed · Unfiltered · Always Fresh</div>
+    <div class="masthead-date" id="mastDate"></div>
+    <div class="masthead-rainbow"></div>
+  </div>
+</div>
+
+<!-- Breaking bar -->
+<div class="breaking-bar">
+  <div class="breaking-inner">
+    <span class="breaking-pill">Breaking</span>
+    <span class="breaking-dot"></span>
+    <span class="breaking-text">LIVE: Emergency UN Security Council session underway — global AI regulation treaty being drafted in real time 🌐</span>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="container">
+  <div class="news-layout">
+
+    <!-- MAIN COLUMN -->
+    <main>
+
+      <!-- Category filter -->
+      <div class="cat-filter">
+        <button class="active" data-cat="all" onclick="filterCat(this)">All</button>
+        <button data-cat="world"    onclick="filterCat(this)">🌍 World</button>
+        <button data-cat="tech"     onclick="filterCat(this)">💻 Tech</button>
+        <button data-cat="science"  onclick="filterCat(this)">🔬 Science</button>
+        <button data-cat="politics" onclick="filterCat(this)">🏛️ Politics</button>
+        <button data-cat="health"   onclick="filterCat(this)">🏥 Health</button>
+        <button data-cat="climate"  onclick="filterCat(this)">🌿 Climate</button>
+      </div>
+
+      <!-- HERO STORY -->
+      <div class="section-head sh-red">
+        <h2>Top Story</h2>
+        <a href="#" class="see-all">Full Coverage →</a>
+      </div>
+
+      <div class="hero-story fade-up">
+        <div class="hero-story-bg">🌐</div>
+        <div class="hero-story-overlay"></div>
+        <div class="hero-story-content">
+          <span class="story-tag tag-r">🔴 World Exclusive</span>
+          <div class="hero-story-title">The AI Revolution Is Here — And Governments Are Scrambling to Keep Up With What Comes Next</div>
+          <div class="hero-story-excerpt">As artificial intelligence surpasses human performance in nearly every domain, world leaders, ethicists, and technologists are locked in an urgent race to build guardrails before society is fundamentally transformed beyond recognition.</div>
+          <div class="hero-story-meta">
+            <span>By HMM Editorial Team</span>
+            <span class="meta-dot"></span>
+            <span>March 5, 2026</span>
+            <span class="meta-dot"></span>
+            <span>🕐 8 min read</span>
+            <span class="meta-dot"></span>
+            <span>👁️ 142K views</span>
+          </div>
+          <button class="read-more-btn">Read Full Story →</button>
+        </div>
+      </div>
+
+      <!-- 2-col story grid -->
+      <div class="section-head sh-blue" style="margin-top:32px">
+        <h2>Latest Stories</h2>
+        <a href="#" class="see-all">All Stories →</a>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card fade-up">
+          <div class="story-thumb st1">
+            🚀
+            <div class="thumb-glow tg-r"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-b" style="font-size:9px">Science</span>
+            <div class="story-title">NASA's Mars Colony Blueprint Revealed: First 100 Settlers Expected by 2031</div>
+            <div class="story-excerpt">A leaked internal document outlines a bold plan to establish humanity's first permanent off-world settlement within the next five years.</div>
+            <div class="story-meta"><span>2h ago</span><span>·</span><span>34.1K views</span><span>·</span><span>5 min</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st2">
+            💰
+            <div class="thumb-glow tg-b"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-o" style="font-size:9px">Economy</span>
+            <div class="story-title">Bitcoin Hits $200K — Is the Global Financial System Being Rewritten?</div>
+            <div class="story-excerpt">Crypto markets reached an all-time high as institutional investors pour trillions into digital assets amid dollar instability.</div>
+            <div class="story-meta"><span>3h ago</span><span>·</span><span>58.9K views</span><span>·</span><span>4 min</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st3">
+            🧬
+            <div class="thumb-glow tg-g"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-g" style="font-size:9px">Health</span>
+            <div class="story-title">Scientists Reverse Ageing in Mice by 40% — Human Trials Greenlit</div>
+            <div class="story-excerpt">A groundbreaking gene therapy has shown unprecedented results in reversing cellular ageing, with FDA approval for human testing.</div>
+            <div class="story-meta"><span>4h ago</span><span>·</span><span>44.2K views</span><span>·</span><span>6 min</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st4">
+            ⚡
+            <div class="thumb-glow tg-o"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-i" style="font-size:9px">Tech</span>
+            <div class="story-title">Fusion Energy Finally Goes Commercial: First Power Plant Opens in France</div>
+            <div class="story-excerpt">ITER's successor delivers clean, limitless energy to the French national grid — the dawn of the fusion age is officially here.</div>
+            <div class="story-meta"><span>5h ago</span><span>·</span><span>67.5K views</span><span>·</span><span>7 min</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st5">
+            🌊
+            <div class="thumb-glow tg-b"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-g" style="font-size:9px">Climate</span>
+            <div class="story-title">Ocean Temperatures Break Record for 14th Consecutive Month, Scientists Warn</div>
+            <div class="story-excerpt">New data paints an alarming picture of accelerating ocean warming, with major implications for global weather patterns.</div>
+            <div class="story-meta"><span>6h ago</span><span>·</span><span>29.7K views</span><span>·</span><span>5 min</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st6">
+            🏛️
+            <div class="thumb-glow tg-r"></div>
+          </div>
+          <div class="story-body">
+            <span class="story-tag tag-r" style="font-size:9px">Politics</span>
+            <div class="story-title">EU Passes World's Strictest Social Media Law — Platforms Have 90 Days to Comply</div>
+            <div class="story-excerpt">The Digital Accountability Act forces every major platform to open algorithms to government audits and independent researchers.</div>
+            <div class="story-meta"><span>8h ago</span><span>·</span><span>38.4K views</span><span>·</span><span>6 min</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide stories -->
+      <div class="section-head sh-orange">
+        <h2>In Depth</h2>
+        <a href="#" class="see-all">More Analysis →</a>
+      </div>
+
+      <div class="wide-story fade-up">
+        <div class="wide-thumb st7">🧠<div class="thumb-glow tg-i"></div></div>
+        <div class="wide-body">
+          <span class="story-tag tag-i" style="font-size:9px">Deep Dive</span>
+          <div class="wide-title">Inside the Secret Race to Build AGI: Five Labs, One Finish Line, Zero Rules</div>
+          <div class="wide-excerpt">Behind closed doors, the world's most powerful AI companies are in a neck-and-neck sprint to create systems that exceed all human cognitive ability. Our investigation reveals the stakes, the risks, and what's being sacrificed in the rush.</div>
+          <div class="wide-meta"><span>HMM Investigations</span><span>·</span><span>Yesterday</span><span>·</span><span>👁️ 98K</span><span>·</span><span>⏱️ 12 min read</span></div>
+        </div>
+      </div>
+
+      <div class="wide-story fade-up">
+        <div class="wide-thumb st8">🌍<div class="thumb-glow tg-r"></div></div>
+        <div class="wide-body">
+          <span class="story-tag tag-b" style="font-size:9px">World Affairs</span>
+          <div class="wide-title">The New Cold War: How the US-China Tech Rivalry Is Reshaping Every Nation on Earth</div>
+          <div class="wide-excerpt">From semiconductors to satellites to undersea cables, the battle for technological supremacy is forcing every country to pick a side — and the consequences will define the next century of geopolitics.</div>
+          <div class="wide-meta"><span>HMM World Desk</span><span>·</span><span>2 days ago</span><span>·</span><span>👁️ 74K</span><span>·</span><span>⏱️ 10 min read</span></div>
+        </div>
+      </div>
+
+      <div class="wide-story fade-up">
+        <div class="wide-thumb st9">🔬<div class="thumb-glow tg-g"></div></div>
+        <div class="wide-body">
+          <span class="story-tag tag-g" style="font-size:9px">Science</span>
+          <div class="wide-title">We Mapped the Human Brain Completely for the First Time — Here's What We Found</div>
+          <div class="wide-excerpt">A decade-long international project has produced a complete, neuron-level map of the human brain. The discoveries are already overturning centuries of neuroscience — and raising profound questions about consciousness.</div>
+          <div class="wide-meta"><span>HMM Science</span><span>·</span><span>3 days ago</span><span>·</span><span>👁️ 112K</span><span>·</span><span>⏱️ 9 min read</span></div>
+        </div>
+      </div>
+
+      <div class="rainbow-divider"></div>
+
+      <!-- Opinions -->
+      <div class="section-head sh-purple">
+        <h2>Opinion & Analysis</h2>
+        <a href="#" class="see-all">All Opinions →</a>
+      </div>
+
+      <div class="opinion-grid">
+        <div class="opinion-card fade-up">
+          <div class="opinion-avatar oa1">✍️</div>
+          <div class="opinion-author">Dr. Sarah Okonkwo</div>
+          <div class="opinion-role">AI Ethics Researcher</div>
+          <div class="opinion-text">"We are building gods and calling them tools. The question isn't whether AGI is dangerous — it's whether we have any idea what dangerous even means at this scale."</div>
+          <div class="opinion-tag"><span class="story-tag tag-i" style="font-size:9px">AI & Society</span></div>
+        </div>
+        <div class="opinion-card fade-up">
+          <div class="opinion-avatar oa2">🎙️</div>
+          <div class="opinion-author">Marcus Webb</div>
+          <div class="opinion-role">Geopolitical Analyst</div>
+          <div class="opinion-text">"The nations that control fusion energy and quantum computing in the next decade will write the rules for the rest of human civilisation. Everything else is noise."</div>
+          <div class="opinion-tag"><span class="story-tag tag-b" style="font-size:9px">Geopolitics</span></div>
+        </div>
+        <div class="opinion-card fade-up">
+          <div class="opinion-avatar oa3">🔭</div>
+          <div class="opinion-author">Prof. Yuki Tanaka</div>
+          <div class="opinion-role">Climate Scientist, MIT</div>
+          <div class="opinion-text">"Every month we delay meaningful climate action, we mortgage another generation's future. The data isn't alarming anymore — it's terrifying."</div>
+          <div class="opinion-tag"><span class="story-tag tag-g" style="font-size:9px">Climate</span></div>
+        </div>
+      </div>
+
+      <!-- More stories grid -->
+      <div class="section-head sh-green">
+        <h2>More News</h2>
+        <a href="#" class="see-all">View All →</a>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card fade-up">
+          <div class="story-thumb st7">🎓<div class="thumb-glow tg-i"></div></div>
+          <div class="story-body">
+            <span class="story-tag tag-v" style="font-size:9px">Education</span>
+            <div class="story-title">AI Tutors Outperform Human Teachers in 12 Subjects, Global Study Finds</div>
+            <div class="story-excerpt">A controversial new study sparks debate about the future of education and the role of human teachers.</div>
+            <div class="story-meta"><span>10h ago</span><span>·</span><span>21.3K views</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st8">🏥<div class="thumb-glow tg-r"></div></div>
+          <div class="story-body">
+            <span class="story-tag tag-r" style="font-size:9px">Health</span>
+            <div class="story-title">New Alzheimer's Drug Halts Disease Progression in 78% of Patients in Trial</div>
+            <div class="story-excerpt">Pharmaceutical giant announces breakthrough results, filing for emergency approval in 40 countries simultaneously.</div>
+            <div class="story-meta"><span>12h ago</span><span>·</span><span>55.8K views</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st9">🛸<div class="thumb-glow tg-g"></div></div>
+          <div class="story-body">
+            <span class="story-tag tag-g" style="font-size:9px">Space</span>
+            <div class="story-title">James Webb Detects Unusual Atmospheric Signals on Kepler-442b — Scientists Intrigued</div>
+            <div class="story-excerpt">Chemical signatures that shouldn't naturally exist on a rocky exoplanet have the scientific community asking big questions.</div>
+            <div class="story-meta"><span>14h ago</span><span>·</span><span>87.2K views</span></div>
+          </div>
+        </div>
+
+        <div class="story-card fade-up">
+          <div class="story-thumb st10">🔋<div class="thumb-glow tg-b"></div></div>
+          <div class="story-body">
+            <span class="story-tag tag-i" style="font-size:9px">Tech</span>
+            <div class="story-title">Solid-State Battery Factory Opens in UK, Promises EVs That Charge in 4 Minutes</div>
+            <div class="story-excerpt">The Coventry Gigafactory begins production of next-gen batteries that could finally make range anxiety a thing of the past.</div>
+            <div class="story-meta"><span>16h ago</span><span>·</span><span>33.6K views</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn wide">Next →</button>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Follow -->
+      <div class="widget-box follow-widget-news">
+        <div class="follow-avatar-sm">😂</div>
+        <div class="follow-count">390,000</div>
+        <div class="follow-label">Instagram Followers · Growing Daily 🚀</div>
+        <a href="https://instagram.com/highlymaturedmemes" target="_blank" class="follow-btn-sm">📸 Follow @HMM</a>
+      </div>
+
+      <!-- Live feed -->
+      <div class="widget-box">
+        <div class="widget-title">
+          <span style="color:var(--r); animation: blink 1s infinite">🔴</span> Live Updates
+        </div>
+        <div class="live-feed">
+          <div class="live-item">
+            <span class="live-time">NOW</span>
+            <span class="live-text">UN Security Council votes on AI Treaty — live stream active</span>
+          </div>
+          <div class="live-item">
+            <span class="live-time">2m</span>
+            <span class="live-text">SpaceX confirms Starship 10 successfully landed in Texas</span>
+          </div>
+          <div class="live-item">
+            <span class="live-time">7m</span>
+            <span class="live-text">Bitcoin crosses $200,100 — market cap now $4.2 trillion</span>
+          </div>
+          <div class="live-item">
+            <span class="live-time">15m</span>
+            <span class="live-text">WHO issues Level 2 alert for antibiotic-resistant outbreak</span>
+          </div>
+          <div class="live-item">
+            <span class="live-time">23m</span>
+            <span class="live-text">ITER fusion plant connects to French national power grid</span>
+          </div>
+          <div class="live-item">
+            <span class="live-time">41m</span>
+            <span class="live-text">G7 summit: leaders sign landmark digital tax agreement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="widget-box">
+        <div class="widget-title">🔥 Most Read Today</div>
+        <ul class="trending-list">
+          <li class="trending-item ti-1">
+            <span class="t-num">1</span>
+            <div>
+              <div class="trending-item-title">The AI Revolution Is Here — And Governments Are Scrambling</div>
+              <div class="trending-item-meta">142K views · 8h ago</div>
+            </div>
+          </li>
+          <li class="trending-item ti-2">
+            <span class="t-num">2</span>
+            <div>
+              <div class="trending-item-title">James Webb Detects Strange Signals on Exoplanet</div>
+              <div class="trending-item-meta">87K views · 14h ago</div>
+            </div>
+          </li>
+          <li class="trending-item ti-3">
+            <span class="t-num">3</span>
+            <div>
+              <div class="trending-item-title">Bitcoin Hits $200K — Global Finance Rewritten?</div>
+              <div class="trending-item-meta">58K views · 3h ago</div>
+            </div>
+          </li>
+          <li class="trending-item">
+            <span class="t-num">4</span>
+            <div>
+              <div class="trending-item-title">New Alzheimer's Drug Halts Disease in 78% of Patients</div>
+              <div class="trending-item-meta">55K views · 12h ago</div>
+            </div>
+          </li>
+          <li class="trending-item">
+            <span class="t-num">5</span>
+            <div>
+              <div class="trending-item-title">Fusion Energy Goes Commercial in France</div>
+              <div class="trending-item-meta">47K views · 5h ago</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="widget-box newsletter-widget">
+        <div class="widget-title">📬 Daily Briefing</div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px; line-height:1.6;">The top 5 stories every morning, curated by the HMM team. Free, always.</p>
+        <input class="nl-input" type="email" placeholder="your@email.com">
+        <button class="nl-btn">Get Daily News →</button>
+      </div>
+
+      <!-- Tags -->
+      <div class="widget-box">
+        <div class="widget-title">🏷️ Browse Topics</div>
+        <div class="tags-cloud">
+          <button class="tag-chip">AI</button>
+          <button class="tag-chip">Space</button>
+          <button class="tag-chip">Climate</button>
+          <button class="tag-chip">Politics</button>
+          <button class="tag-chip">Economy</button>
+          <button class="tag-chip">Health</button>
+          <button class="tag-chip">Cybersecurity</button>
+          <button class="tag-chip">Nuclear</button>
+          <button class="tag-chip">Quantum</button>
+          <button class="tag-chip">EVs</button>
+          <button class="tag-chip">Biotech</button>
+          <button class="tag-chip">Crypto</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-rainbow"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="margin-right:0; margin-bottom:12px;">
+          <div class="logo-icon">🔥</div>
+          <div class="logo-text">
+            <span class="logo-main">Highly Matured Memes</span>
+            <span class="logo-sub">390K Strong on Instagram</span>
+          </div>
+        </div>
+        <p class="footer-desc">Your daily dose of world news, viral memes, cutting-edge tech, and mind-blowing science. Where intelligence meets internet culture. 🧠🔥</p>
+        <div class="footer-socials">
+          <button class="social-btn">📸</button>
+          <button class="social-btn">🐦</button>
+          <button class="social-btn">▶️</button>
+          <button class="social-btn">🎵</button>
+          <button class="social-btn">💬</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>News</h4>
+        <ul class="footer-links">
+          <li><a href="#">🌍 World</a></li>
+          <li><a href="#">🏛️ Politics</a></li>
+          <li><a href="#">💻 Tech</a></li>
+          <li><a href="#">🔬 Science</a></li>
+          <li><a href="#">🌿 Climate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HMM</h4>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#c5adaca2ada9bca8a4b1b0b7a0a1a8a0a8a0b685a2a8a4aca9eba6aaa8fab6b0a7afa0a6b1f886aaa9a9a4a7e0f7f597a0b4b0a0b6b1">🤝 Collab</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#432b2a242b2f3a2e2237363126272e262e263003242e222a2f6d202c2e7c303621292620377e0227352631372a302a2d24667173062d32362a313a">Advertise</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#41292826292d382c2035343324252c242c243201262c20282d6f222e2c">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">DMCA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Highly Matured Memes · HMM News. All rights reserved.</span>
+      <span>Made with 🔥 for 390K legends</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Set today's date in masthead
+  const d = new Date();
+  document.getElementById('mastDate').textContent =
+    d.toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' }).toUpperCase();
+
+  // Dark/Light toggle
+  function toggleTheme() {
+    const body = document.body;
+    const track = document.getElementById('themeToggle');
+    const isLight = body.classList.toggle('light-mode');
+    track.classList.toggle('on', isLight);
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+  (function() {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      document.body.classList.add('light-mode');
+      const t = document.getElementById('themeToggle');
+      if (t) t.classList.add('on');
+    }
+  })();
+
+  // Ca
