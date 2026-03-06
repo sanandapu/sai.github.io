@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="themeInit">
+/* Theme toggle - defined early so onclick never errors */
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light-mode');
+  ['themeToggle','themeTogglePanel'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('on', isLight);
+  });
+  try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch(e) {}
+}
+/* Apply saved theme before render */
+try {
+  if (localStorage.getItem('theme') === 'light') {
+    document.documentElement.style.filter = 'none';
+    window.addEventListener('DOMContentLoaded', function() {
+      document.body.classList.add('light-mode');
+      ['themeToggle','themeTogglePanel'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('on');
+      });
+    });
+  }
+} catch(e) {}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMM Live Weather — UK · USA · Europe · Live Updates</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --r:#ff2d55; --o:#ff6b00; --y:#ffd60a; --g:#06d6a0;
+    --b:#118ab2; --i:#7b2fff; --v:#c77dff;
+    --darker:#050508; --card:#111118;
+    --border:rgba(255,255,255,0.08);
+    --text:#f0f0f5; --muted:#888;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { overflow-x:hidden; background:var(--darker); color:var(--text); font-family:'Space Grotesk',sans-serif; overflow-x:hidden; }
+
+  /* LIGHT MODE */
+  body.light-mode { --darker:#f0f0f5; --card:#fff; --border:rgba(0,0,0,0.1); --text:#111118; --muted:#666; }
+  body.light-mode nav { background:rgba(255,255,255,0.97); border-bottom:1px solid rgba(0,0,0,0.08); }
+  body.light-mode .nav-links a { color:rgba(10,10,15,0.65); }
+  body.light-mode .nav-links a:hover { background:rgba(0,0,0,0.05); color:#000; }
+  body.light-mode .search-btn { border-color:rgba(0,0,0,0.15); color:#555; }
+  body.light-mode .weather-card { box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+  body.light-mode 
+  body.light-mode .panel-header { background:#fff; }
+  body.light-mode .panel-nav li a { color:rgba(10,10,15,0.75); }
+  body.light-mode .panel-nav li a:hover { background:rgba(0,0,0,0.04); color:#000; }
+  body.light-mode .panel-close { color:#666; }
+  body.light-mode .psi-name { color:#111; }
+
+  /* RAINBOW BAR */
+  .rainbow-bar { height:5px; background:linear-gradient(90deg,var(--r) 0%,var(--o) 16.6%,var(--y) 33.3%,var(--g) 50%,var(--b) 66.6%,var(--i) 83.3%,var(--v) 100%); background-size:200%; animation:shiftRainbow 4s linear infinite; }
+  @keyframes shiftRainbow { 0%{background-position:0%} 100%{background-position:200%} }
+
+  /* TICKER */
+  .ticker-wrap { background:var(--r); overflow:hidden; white-space:nowrap; padding:6px 0; font-size:12px; font-weight:600; text-transform:uppercase; color:#fff; }
+  .ticker-label { background:var(--y); color:#000; padding:0 14px; margin-right:20px; font-weight:700; display:inline-block; }
+  .ticker-inner { display:inline-block; animation:tickerScroll 40s linear infinite; }
+  .ticker-inner span { margin-right:60px; }
+  .ticker-inner span::before { content:"🌤️ "; }
+  @keyframes tickerScroll { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+  /* NAV */
+  nav { background:rgba(10,10,15,0.97); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:1000; padding:0 40px; display:flex; align-items:center; height:70px; }
+  .logo-wrap { display:flex; align-items:center; gap:12px; margin-right:50px; text-decoration:none; flex-shrink:0; }
+  .logo-icon { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--r),var(--i)); display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 0 20px rgba(123,47,255,0.5); }
+  .logo-text { display:flex; flex-direction:column; line-height:1; }
+  .logo-main { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--i),var(--v)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; background-size:200%; animation:logoShimmer 3s linear infinite; }
+  @keyframes logoShimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .logo-sub { font-size:9px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+  .nav-links { display:flex; align-items:center; gap:4px; flex:1; list-style:none; }
+  .nav-links a { text-decoration:none; color:rgba(240,240,245,0.7); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 16px; border-radius:8px; transition:all 0.2s; position:relative; }
+  .nav-links a:hover { color:#fff; background:rgba(255,255,255,0.07); }
+  .nav-links a.active { color:#fff; }
+  .nav-links a.active::after { content:''; position:absolute; bottom:-2px; left:16px; right:16px; height:2px; border-radius:2px; background:var(--b); }
+  .nav-badge { background:var(--r); color:#fff; font-size:9px; padding:2px 6px; border-radius:20px; font-weight:700; }
+  .nav-right { display:flex; align-items:center; gap:14px; margin-left:auto; }
+  .search-btn { background:none; border:1px solid var(--border); color:var(--muted); width:36px; height:36px; border-radius:8px; cursor:pointer; font-size:15px; transition:all 0.2s; display:flex; align-items:center; justify-content:center; }
+  .search-btn:hover { border-color:rgba(255,255,255,0.2); color:#fff; }
+  .toggle-track { width:51px; height:31px; border-radius:50px; background:#3a3a50; position:relative; cursor:pointer; transition:background 0.35s; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.1); }
+  .toggle-track.on { background:#34c759; box-shadow:0 0 12px rgba(52,199,89,0.4); }
+  .toggle-thumb { position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.35); transition:transform 0.35s cubic-bezier(.4,0,.2,1); }
+  .toggle-track.on .toggle-thumb { transform:translateX(20px); }
+  .theme-toggle-wrap { display:flex; align-items:center; gap:7px; cursor:pointer; }
+  .toggle-icon { font-size:15px; user-select:none; }
+
+  /* HAMBURGER */
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:none; z-index:1100; flex-shrink:0; }
+  .hamburger span { display:block; width:24px; height:2.5px; background:var(--text); border-radius:3px; transition:all 0.35s; transform-origin:center; }
+  .hamburger.open span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
+  .panel-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1099; backdrop-filter:blur(4px); opacity:0; transition:opacity 0.3s; }
+  .panel-overlay.visible { opacity:1; }
+  .side-panel { position:fixed; top:0; left:0; bottom:0; width:300px; background:#0c0c14; z-index:1100; transform:translateX(-100%); transition:transform 0.38s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; overflow-y:auto; box-shadow:4px 0 40px rgba(0,0,0,0.6); }
+  .side-panel.open { transform:translateX(0); }
+  .panel-header { display:flex; align-items:center; justify-content:space-between; padding:18px 20px 16px; border-bottom:1px solid var(--border); background:#08080f; flex-shrink:0; }
+  .panel-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .panel-logo-icon { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--r),var(--i)); display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .panel-logo-text { font-family:"Bebas Neue",sans-serif; font-size:18px; letter-spacing:2px; background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--i),var(--v)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .panel-close { background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer; padding:4px; transition:color 0.2s; }
+  .panel-close:hover { color:#fff; }
+  .panel-rainbow { height:3px; flex-shrink:0; background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--i),var(--v)); }
+  .panel-nav { list-style:none; padding:12px 0; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .panel-nav li a { display:flex; align-items:center; gap:14px; padding:13px 22px; text-decoration:none; color:rgba(240,240,245,0.85); font-weight:600; font-size:15px; transition:all 0.2s; border-left:3px solid transparent; }
+  .panel-nav li a:hover { background:rgba(255,255,255,0.05); color:#fff; }
+  .panel-nav li a.panel-active { border-left-color:var(--b); color:#fff; background:rgba(17,138,178,0.08); }
+  .panel-nav li a .pn-icon { font-size:20px; width:26px; text-align:center; }
+  .panel-nav li a .pn-badge { margin-left:auto; background:var(--r); color:#fff; font-size:9px; font-weight:700; padding:2px 7px; border-radius:20px; }
+  .panel-social-section { padding:16px 0; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .panel-section-label { font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); padding:0 22px 10px; }
+  .panel-social-item { display:flex; align-items:center; gap:14px; padding:11px 22px; cursor:pointer; transition:background 0.2s; text-decoration:none; }
+  .panel-social-item:hover { background:rgba(255,255,255,0.05); }
+  .psi-logo { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .psi-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)} .psi-fb{background:#1877f2} .psi-yt{background:#ff0000} .psi-x{background:#000;border:1px solid #333} .psi-th{background:linear-gradient(135deg,#000,#333);border:1px solid #444} .psi-li{background:#0a66c2} .psi-sc{background:linear-gradient(135deg,#fffc00,#ffef00)}
+  .psi-info { flex:1; }
+  .psi-name { font-size:14px; font-weight:600; color:var(--text); }
+  .psi-count { font-size:11px; font-weight:700; margin-top:1px; }
+  .ig-count{color:#e6683c} .fb-count{color:#1877f2} .yt-count{color:#ff0000} .x-count{color:#aaa} .th-count{color:#aaa} .li-count{color:#0a66c2} .sc-count{color:#c8b400}
+  .psi-follow-btn { font-size:11px; font-weight:700; color:var(--muted); background:rgba(255,255,255,0.06); border:1px solid var(--border); padding:4px 10px; border-radius:20px; white-space:nowrap; }
+  .panel-footer-area { padding:16px 22px; margin-top:auto; }
+  .panel-theme-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid var(--border); }
+  .panel-theme-label { font-size:13px; font-weight:600; color:var(--muted); }
+
+  /* MASTHEAD */
+  .weather-masthead { background:linear-gradient(135deg,#000a1a 0%,#00020a 50%,#001020 100%); padding:36px 0 28px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); text-align:center; }
+  .weather-masthead::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(17,138,178,0.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(6,214,160,0.1) 0%,transparent 60%); }
+  .masthead-inner { max-width:1400px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  .masthead-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--b); margin-bottom:12px; }
+  .masthead-eyebrow::before,.masthead-eyebrow::after { content:''; width:30px; height:1px; background:var(--b); opacity:0.5; }
+  .weather-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(56px,10vw,110px); letter-spacing:6px; line-height:0.9; background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0.65) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .weather-title span { background:linear-gradient(90deg,var(--b),var(--g)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .masthead-sub { font-size:13px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-top:10px; }
+  .masthead-updated { font-size:12px; color:rgba(255,255,255,0.3); margin-top:6px; }
+  .masthead-rainbow { height:2px; background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--i),var(--v)); margin-top:22px; opacity:0.5; }
+
+  /* LAYOUT */
+  .container { max-width:1400px; margin:0 auto; padding:0 24px; }
+  .weather-layout { display:grid; grid-template-columns:1fr 300px; gap:32px; padding:32px 0; }
+
+  /* REGION TABS */
+  .region-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+  .region-tab { padding:10px 22px; border-radius:30px; border:none; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; cursor:pointer; transition:all 0.2s; letter-spacing:0.5px; }
+  .rt-uk   { background:rgba(255,45,85,0.15);  color:var(--r);  border:1px solid rgba(255,45,85,0.3); }
+  .rt-usa  { background:rgba(17,138,178,0.15); color:var(--b);  border:1px solid rgba(17,138,178,0.3); }
+  .rt-eu   { background:rgba(6,214,160,0.15);  color:var(--g);  border:1px solid rgba(6,214,160,0.3); }
+  .rt-uk.active   { background:var(--r);  color:#fff; }
+  .rt-usa.active  { background:var(--b);  color:#fff; }
+  .rt-eu.active   { background:var(--g);  color:#000; }
+
+  /* WEATHER CARDS */
+  .weather-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-bottom:28px; }
+  .weather-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:18px; padding:22px; cursor:pointer;
+    transition:transform 0.25s,box-shadow 0.25s;
+    position:relative; overflow:hidden;
+  }
+  .weather-card:hover { transform:translateY(-4px); }
+  .wc-uk:hover   { box-shadow:0 12px 40px rgba(255,45,85,0.2); border-color:rgba(255,45,85,0.3); }
+  .wc-usa:hover  { box-shadow:0 12px 40px rgba(17,138,178,0.2); border-color:rgba(17,138,178,0.3); }
+  .wc-eu:hover   { box-shadow:0 12px 40px rgba(6,214,160,0.2); border-color:rgba(6,214,160,0.3); }
+  .wc-glow { position:absolute; inset:0; opacity:0.06; pointer-events:none; }
+  .wc-uk .wc-glow   { background:radial-gradient(circle at top right,var(--r),transparent 70%); }
+  .wc-usa .wc-glow  { background:radial-gradient(circle at top right,var(--b),transparent 70%); }
+  .wc-eu .wc-glow   { background:radial-gradient(circle at top right,var(--g),transparent 70%); }
+
+  .wc-flag { font-size:24px; margin-bottom:8px; }
+  .wc-city { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .wc-country { font-size:10px; color:var(--muted); margin-bottom:14px; }
+  .wc-temp { font-family:'Bebas Neue',sans-serif; font-size:56px; line-height:1; margin-bottom:4px; }
+  .wc-uk .wc-temp   { color:var(--r); }
+  .wc-usa .wc-temp  { color:var(--b); }
+  .wc-eu .wc-temp   { color:var(--g); }
+  .wc-desc { font-size:14px; font-weight:600; margin-bottom:12px; }
+  .wc-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .wc-stat { background:rgba(255,255,255,0.04); border-radius:8px; padding:8px 10px; }
+  .wc-stat-label { font-size:10px; color:var(--muted); font-weight:600; letter-spacing:0.5px; margin-bottom:2px; }
+  .wc-stat-val { font-size:14px; font-weight:700; }
+  .wc-icon { font-size:40px; position:absolute; top:18px; right:18px; opacity:0.6; }
+
+  /* HOURLY FORECAST */
+  .forecast-strip { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-bottom:28px; scrollbar-width:none; }
+  .forecast-strip::-webkit-scrollbar { display:none; }
+  .forecast-hour { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; text-align:center; flex-shrink:0; min-width:80px; transition:transform 0.2s; cursor:pointer; }
+  .forecast-hour:hover { transform:translateY(-3px); }
+  .fh-time { font-size:11px; color:var(--muted); font-weight:700; margin-bottom:8px; letter-spacing:0.5px; }
+  .fh-icon { font-size:26px; margin-bottom:6px; }
+  .fh-temp { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--b); }
+  .forecast-hour.active { border-color:var(--b); background:rgba(17,138,178,0.1); }
+
+  /* SECTION HEAD */
+  .sec-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+  .sec-head h2 { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; display:flex; align-items:center; gap:10px; }
+  .sec-head h2::before { content:''; width:5px; height:22px; border-radius:3px; display:block; }
+  .sh-b h2::before { background:var(--b); }
+  .sh-r h2::before { background:var(--r); }
+  .sh-g h2::before { background:var(--g); }
+
+  /* MAP PLACEHOLDER */
+  .weather-map { background:linear-gradient(135deg,#001020,#000810); border:1px solid var(--border); border-radius:18px; height:280px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; margin-bottom:28px; position:relative; overflow:hidden; }
+  .weather-map::before { content:'🗺️'; font-size:80px; opacity:0.08; position:absolute; }
+  .weather-map-text { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:3px; color:var(--b); position:relative; z-index:1; }
+  .weather-map-sub { font-size:12px; color:var(--muted); position:relative; z-index:1; text-align:center; }
+
+  /* ALERTS */
+  .alert-box { border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; align-items:flex-start; gap:14px; }
+  .alert-yellow { background:rgba(255,214,10,0.1); border:1px solid rgba(255,214,10,0.3); }
+  .alert-red    { background:rgba(255,45,85,0.1);  border:1px solid rgba(255,45,85,0.3); animation:alertPulse 2s ease-in-out infinite; }
+  .alert-blue   { background:rgba(17,138,178,0.1); border:1px solid rgba(17,138,178,0.3); }
+  @keyframes alertPulse { 0%,100%{box-shadow:none} 50%{box-shadow:0 0 20px rgba(255,45,85,0.25)} }
+  .alert-icon { font-size:22px; flex-shrink:0; }
+  .alert-title { font-size:13px; font-weight:700; margin-bottom:3px; }
+  .alert-text { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* SIDEBAR */
+  .weather-sidebar {}
+  .widget { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:20px; }
+  .widget-title { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:2px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+
+  /* 7-day forecast */
+  .seven-day { display:flex; flex-direction:column; gap:0; }
+  .day-row { display:flex; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:10px; }
+  .day-row:last-child { border-bottom:none; }
+  .day-name { font-size:12px; font-weight:700; width:36px; flex-shrink:0; }
+  .day-icon { font-size:20px; flex-shrink:0; }
+  .day-bar-wrap { flex:1; height:6px; background:rgba(255,255,255,0.06); border-radius:3px; overflow:hidden; }
+  .day-bar { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--b),var(--g)); }
+  .day-temps { font-size:12px; font-weight:700; display:flex; gap:6px; flex-shrink:0; }
+  .day-hi { color:var(--o); }
+  .day-lo { color:var(--muted); }
+
+  /* Air quality */
+  .aqi-display { text-align:center; padding:10px 0; }
+  .aqi-num { font-family:'Bebas Neue',sans-serif; font-size:64px; line-height:1; }
+  .aqi-good    { color:var(--g); }
+  .aqi-moderate{ color:var(--y); }
+  .aqi-bad     { color:var(--r); }
+  .aqi-label   { font-size:14px; font-weight:700; margin-bottom:6px; }
+  .aqi-desc    { font-size:12px; color:var(--muted); line-height:1.5; }
+  .aqi-bar     { height:8px; border-radius:4px; margin:12px 0 8px; background:linear-gradient(90deg,#00e400,#ffff00,#ff7e00,#ff0000,#8f3f97,#7e0023); position:relative; }
+  .aqi-marker  { position:absolute; top:-4px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #000; transform:translateX(-50%); transition:left 0.5s; }
+
+  /* Climate news feed */
+  .climate-feed { display:flex; flex-direction:column; gap:0; }
+  .cf-item { display:flex; gap:10px; padding:12px 0; border-bottom:1px solid var(--border); cursor:pointer; transition:opacity 0.2s; text-decoration:none; }
+  .cf-item:last-child { border-bottom:none; }
+  .cf-item:hover { opacity:0.75; }
+  .cf-icon { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#001a10,#003320); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .cf-title { font-size:12px; font-weight:600; line-height:1.4; color:var(--text); }
+  .cf-meta  { font-size:10px; color:var(--muted); margin-top:3px; }
+
+  /* LOADING SKELETON */
+  .skeleton { background:linear-gradient(90deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 100%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:8px; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  /* FOOTER */
+  footer { background:#070710; border-top:1px solid var(--border); padding:32px 0 20px; }
+  .footer-bottom { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); padding-top:20px; border-top:1px solid var(--border); }
+  .footer-rainbow { height:3px; background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b),var(--i),var(--v)); margin-bottom:24px; opacity:0.5; border-radius:2px; }
+
+  
+  /* ══ RESPONSIVE FIXES & IMPROVEMENTS ══════════════════════════════ */
+
+  /* Fluid font sizes */
+  h1, .logo-main, .hero-story-title, .weather-title, .masthead-title {
+    word-break: break-word;
+  }
+  img, video, iframe { max-width: 100%; height: auto; }
+
+  /* Side panel — shrink on very small phones */
+  @media (max-width: 360px) {
+    
+  }
+
+  /* ── TABLET (max 1100px) ── */
+  @media (max-width: 1100px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .footer-brand { grid-column: 1 / -1; }
+    /* Iran news grid */
+    #iranNewsGrid { grid-template-columns: repeat(2, 1fr) !important; }
+    /* Weather grid */
+    .weather-grid { grid-template-columns: repeat(2, 1fr); }
+    .weather-sidebar { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── MOBILE (max 768px) ── */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 10px 14px !important; height: auto !important; flex-wrap: wrap; gap: 8px; }
+    .logo-sub { display: none !important; }
+    .logo-main { font-size: 15px !important; }
+    .logo-icon { width: 34px !important; height: 34px !important; font-size: 16px !important; }
+    .logo-wrap { margin-right: auto; }
+    .nav-links { display: none !important; }
+    .nav-right { gap: 8px; }
+
+    /* Ticker */
+    .ticker-wrap { font-size: 11px; }
+
+    /* Hero */
+    .hero-grid { grid-template-columns: 1fr !important; grid-template-rows: auto !important; }
+    .hero-card:first-child { grid-row: auto !important; min-height: 260px; }
+    .hero-card:not(:first-child) { min-height: 160px; }
+    .hero-card:first-child .hero-title { font-size: 20px !important; }
+    .hero-card:not(:first-child) .hero-title { font-size: 16px !important; }
+
+    /* News grids */
+    .news-grid { grid-template-columns: 1fr !important; }
+    .meme-strip { grid-template-columns: 1fr 1fr !important; }
+    .two-col { grid-template-columns: 1fr !important; }
+    .movies-row { grid-template-columns: 1fr 1fr !important; }
+    .opinion-grid { grid-template-columns: 1fr !important; }
+    .story-grid { grid-template-columns: 1fr !important; }
+
+    /* Iran news */
+    #iranNewsGrid { grid-template-columns: 1fr !important; }
+
+    /* Weather */
+    .weather-grid { grid-template-columns: 1fr 1fr !important; }
+    .weather-sidebar { grid-template-columns: 1fr !important; }
+    .forecast-strip { gap: 8px; }
+    .forecast-hour { min-width: 68px; padding: 10px 10px; }
+
+    /* Sidebar */
+    .sidebar { display: block !important; }
+
+    /* Breaking bar */
+    .breaking-inner { gap: 8px; }
+    .breaking-text { font-size: 12px; }
+    .breaking-pill { font-size: 9px; padding: 3px 8px; }
+
+    /* Layout */
+    .layout, .news-layout, .weather-layout { grid-template-columns: 1fr !important; gap: 20px; padding: 16px 0; }
+    .container { padding: 0 12px !important; }
+
+    /* Footer */
+    footer { padding: 24px 0 16px; }
+    .footer-inner { grid-template-columns: 1fr 1fr !important; gap: 20px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .footer-desc { max-width: 100%; }
+
+    /* Masthead */
+    .news-masthead, .weather-masthead { padding: 24px 0 18px; }
+    .masthead-title { font-size: 56px !important; letter-spacing: 3px; }
+    .weather-title  { font-size: 52px !important; letter-spacing: 3px; }
+    .masthead-tagline, .masthead-sub { font-size: 10px !important; letter-spacing: 2px; }
+
+    /* Hero story */
+    .hero-story { min-height: 300px; }
+    .hero-story-title { font-size: 22px !important; }
+    .hero-story-excerpt { display: none; }
+    .hero-story-content { padding: 20px; }
+
+    /* Wide stories */
+    .wide-story { grid-template-columns: 1fr !important; }
+    .wide-thumb { height: 140px; }
+    .wide-title { font-size: 17px !important; }
+
+    /* Cat filter */
+    .cat-filter { gap: 6px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .cat-filter::-webkit-scrollbar { display: none; }
+    .cat-filter button { white-space: nowrap; flex-shrink: 0; padding: 7px 12px; font-size: 11px; }
+
+    /* Region tabs */
+    .region-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .region-tabs::-webkit-scrollbar { display: none; }
+    .region-tab { white-space: nowrap; flex-shrink: 0; }
+
+    /* Cards */
+    .news-card-thumb { height: 130px; }
+    .story-thumb { height: 130px; }
+    .movie-poster { height: 170px; }
+
+    /* Pagination */
+    .pagination { gap: 6px; }
+    .page-btn { width: 34px; height: 34px; font-size: 12px; }
+
+    /* Collab box */
+    .collab-box { padding: 16px; }
+  }
+
+  /* ── SMALL PHONES (max 480px) ── */
+  @media (max-width: 480px) {
+    .masthead-title { font-size: 40px !important; }
+    .weather-title  { font-size: 36px !important; }
+    .news-grid    { grid-template-columns: 1fr !important; }
+    .story-grid   { grid-template-columns: 1fr !important; }
+    .weather-grid { grid-template-columns: 1fr !important; }
+    .meme-strip   { grid-template-columns: 1fr 1fr !important; }
+    .movies-row   { grid-template-columns: 1fr 1fr !important; }
+    .footer-inner { grid-template-columns: 1fr !important; }
+    .ticker-wrap  { font-size: 10px; }
+    .breaking-text { font-size: 11px; }
+    .hero-card:first-child { min-height: 220px; }
+    .wc-temp { font-size: 44px !important; }
+    .aqi-num { font-size: 52px !important; }
+    .seven-day .day-row { gap: 6px; }
+    .cat-grid { grid-template-columns: 1fr 1fr !important; }
+    #iranNewsGrid { grid-template-columns: 1fr !important; }
+  }
+
+
+  /* ══ SIDE PANEL — CORE (must not be overridden) ══════════════════ */
+  .panel-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1099;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .panel-overlay.visible { opacity: 1; }
+
+  .side-panel {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 300px;
+    background: #0c0c14;
+    z-index: 1100;
+    transform: translateX(-100%);
+    transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: 4px 0 40px rgba(0,0,0,0.6);
+  }
+  .side-panel.open { transform: translateX(0); }
+
+  /* Shrink panel on tiny phones */
+  @media (max-width: 360px) { .side-panel { width: 88vw; } }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    background: none;
+    z-index: 1100;
+    flex-shrink: 0;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2.5px;
+    background: var(--text);
+    border-radius: 3px;
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  /* Only show hamburger on mobile — hide on desktop */
+  @media (min-width: 769px) {
+    .hamburger { display: none !important; }
+  }
+  @media (max-width: 768px) {
+    .hamburger { display: flex !important; }
+    .nav-links  { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+<aside class="side-panel" id="sidePanel">
+  <div class="panel-header">
+    <a href="index.html" class="panel-logo">
+      <div class="panel-logo-icon">🔥</div>
+      <span class="panel-logo-text">HMM</span>
+    </a>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-rainbow"></div>
+  <ul class="panel-nav">
+    <li><a href="hmm-news.html"><span class="pn-icon">🌍</span> World News</a></li>
+    <li><a href="index.html"><span class="pn-icon">🏠</span> Home</a></li>
+    <li><a href="#"><span class="pn-icon">😂</span> Memes <span class="pn-badge">HOT</span></a></li>
+    <li><a href="#"><span class="pn-icon">🎬</span> Movies</a></li>
+    <li><a href="#" title="Coming Soon"><span class="pn-icon">🔬</span> Science</a></li>
+    <li><a href="#" title="Coming Soon"><span class="pn-icon">💻</span> Tech</a></li>
+    <li><a href="hmm-weather.html" class="panel-active"><span class="pn-icon">🌤️</span> Weather</a></li>
+    <li><a href="mailto:highlymaturedmemes@gmail.com?subject=Collab%20Request"><span class="pn-icon">🤝</span> Collab</a></li>
+  </ul>
+  <div class="panel-social-section">
+    <div class="panel-section-label">Follow Us</div>
+    <a href="https://instagram.com/highlymaturedmemes" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-ig"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Instagram</div><div class="psi-count ig-count">390K Followers</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://facebook.com" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">Facebook</div><div class="psi-count fb-count">100K Followers</div></div>
+      <span class="psi-follow-btn">Follow</span>
+    </a>
+    <a href="https://youtube.com" target="_blank" class="panel-social-item">
+      <div class="psi-logo psi-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+      <div class="psi-info"><div class="psi-name">YouTube</div><div class="psi-count yt-count">Subscribe</div></div>
+      <span class="psi-follow-btn">Sub</span>
+    </a>
+  </div>
+  <div class="panel-footer-area">
+    <div class="panel-theme-row">
+      <span class="panel-theme-label">🌙 Dark / ☀️ Light Mode</span>
+      <div class="toggle-track" id="themeTogglePanel" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumbPanel"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="rainbow-bar"></div>
+<div class="ticker-wrap">
+  <span class="ticker-label">WEATHER</span>
+  <div class="ticker-inner" id="weatherTicker">
+    <span>London: Cloudy 12°C</span>
+    <span>New York: Sunny 18°C</span>
+    <span>Paris: Overcast 10°C</span>
+    <span>Berlin: Rainy 8°C</span>
+    <span>Loading live weather data...</span>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      <span class="logo-main">Highly Matured Memes</span>
+      <span class="logo-sub">390K Strong · World News · Memes · Tech · Science</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="#" title="Coming Soon">😂 Memes <span class="nav-badge">HOT</span></a></li>
+    <li><a href="hmm-news.html">🌍 News</a></li>
+    <li><a href="#" title="Coming Soon">🎬 Movies</a></li>
+    <li><a href="hmm-weather.html" class="active">🌤️ Weather</a></li>
+    <li><a href="#" title="Coming Soon">🔬 Science</a></li>
+    <li><a href="#" title="Coming Soon">💻 Tech</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="togglePanel()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-right">
+    <button class="search-btn">🔍</button>
+    <div class="theme-toggle-wrap">
+      <span class="toggle-icon">🌙</span>
+      <div class="toggle-track" id="themeToggle" onclick="toggleTheme()">
+        <div class="toggle-thumb" id="toggleThumb"></div>
+      </div>
+      <span class="toggle-icon">☀️</span>
+    </div>
+  </div>
+</nav>
+
+<div class="weather-masthead">
+  <div class="masthead-inner">
+    <div class="masthead-eyebrow">UK · USA · Europe · Live</div>
+    <div class="weather-title">HMM <span>Weather</span></div>
+    <div class="masthead-sub">Live Conditions · Hourly Forecast · Climate Alerts</div>
+    <div class="masthead-updated" id="lastUpdated">Fetching live data...</div>
+    <div class="masthead-rainbow"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="weather-layout">
+    <main>
+      <!-- Region tabs -->
+      <div class="region-tabs">
+        <button class="region-tab rt-uk active" onclick="showRegion('uk',this)">🇬🇧 United Kingdom</button>
+        <button class="region-tab rt-usa" onclick="showRegion('usa',this)">🇺🇸 United States</button>
+        <button class="region-tab rt-eu"  onclick="showRegion('eu',this)">🇪🇺 Europe</button>
+      </div>
+
+      <!-- UK Region -->
+      <div id="region-uk" class="region-section">
+        <div class="sec-head sh-r"><h2>🇬🇧 UK Live Weather</h2><span style="font-size:11px;color:var(--muted);" id="ukTime">Loading...</span></div>
+        <div class="weather-grid" id="ukGrid">
+          <div class="weather-card wc-uk skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-uk skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-uk skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-uk skeleton" style="height:220px;"></div>
+        </div>
+
+        <!-- Weather alerts -->
+        <div class="sec-head sh-r" style="margin-top:8px;"><h2>⚠️ UK Weather Alerts</h2></div>
+        <div id="ukAlerts">
+          <div class="alert-box alert-yellow">
+            <span class="alert-icon">🌧️</span>
+            <div><div class="alert-title">Yellow Rain Warning</div><div class="alert-text">Heavy rainfall expected across Northern England and Scotland. Possible flooding in low-lying areas. Stay weather aware.</div></div>
+          </div>
+          <div class="alert-box alert-blue">
+            <span class="alert-icon">💨</span>
+            <div><div class="alert-title">Wind Advisory</div><div class="alert-text">Gusts up to 60mph possible along coastal areas of Wales and Southwest England through Saturday evening.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USA Region -->
+      <div id="region-usa" class="region-section" style="display:none;">
+        <div class="sec-head sh-b"><h2>🇺🇸 USA Live Weather</h2><span style="font-size:11px;color:var(--muted);" id="usaTime">Loading...</span></div>
+        <div class="weather-grid" id="usaGrid">
+          <div class="weather-card wc-usa skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-usa skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-usa skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-usa skeleton" style="height:220px;"></div>
+        </div>
+        <div class="sec-head sh-b" style="margin-top:8px;"><h2>⚠️ USA Weather Alerts</h2></div>
+        <div>
+          <div class="alert-box alert-red">
+            <span class="alert-icon">🌪️</span>
+            <div><div class="alert-title">Tornado Watch — Midwest</div><div class="alert-text">Tornado watch in effect for Kansas, Oklahoma and Missouri until 10pm local time. Seek shelter immediately if warning issued.</div></div>
+          </div>
+          <div class="alert-box alert-yellow">
+            <span class="alert-icon">🌊</span>
+            <div><div class="alert-title">Coastal Flood Advisory</div><div class="alert-text">Minor coastal flooding possible along the Florida Gulf Coast during high tide cycles this weekend.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Europe Region -->
+      <div id="region-eu" class="region-section" style="display:none;">
+        <div class="sec-head sh-g"><h2>🇪🇺 Europe Live Weather</h2><span style="font-size:11px;color:var(--muted);" id="euTime">Loading...</span></div>
+        <div class="weather-grid" id="euGrid">
+          <div class="weather-card wc-eu skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-eu skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-eu skeleton" style="height:220px;"></div>
+          <div class="weather-card wc-eu skeleton" style="height:220px;"></div>
+        </div>
+        <div class="sec-head sh-g" style="margin-top:8px;"><h2>⚠️ Europe Weather Alerts</h2></div>
+        <div>
+          <div class="alert-box alert-red">
+            <span class="alert-icon">🔥</span>
+            <div><div class="alert-title">Extreme Heat Warning — Southern Europe</div><div class="alert-text">Temperatures exceeding 40°C expected across Spain, Portugal and Southern France. Authorities urge the elderly and vulnerable to stay indoors.</div></div>
+          </div>
+          <div class="alert-box alert-yellow">
+            <span class="alert-icon">❄️</span>
+            <div><div class="alert-title">Snow Warning — Alpine Region</div><div class="alert-text">Heavy snowfall forecast for Austria, Switzerland and Northern Italy above 1000m altitude.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hourly forecast -->
+      <div class="sec-head sh-b" style="margin-top:28px;"><h2>⏰ Hourly Forecast — London</h2></div>
+      <div class="forecast-strip" id="hourlyForecast">
+        <div class="forecast-hour active"><div class="fh-time">NOW</div><div class="fh-icon">⛅</div><div class="fh-temp">12°</div></div>
+        <div class="forecast-hour"><div class="fh-time">13:00</div><div class="fh-icon">🌧️</div><div class="fh-temp">11°</div></div>
+        <div class="forecast-hour"><div class="fh-time">14:00</div><div class="fh-icon">🌧️</div><div class="fh-temp">11°</div></div>
+        <div class="forecast-hour"><div class="fh-time">15:00</div><div class="fh-icon">⛅</div><div class="fh-temp">12°</div></div>
+        <div class="forecast-hour"><div class="fh-time">16:00</div><div class="fh-icon">🌤️</div><div class="fh-temp">13°</div></div>
+        <div class="forecast-hour"><div class="fh-time">17:00</div><div class="fh-icon">🌤️</div><div class="fh-temp">12°</div></div>
+        <div class="forecast-hour"><div class="fh-time">18:00</div><div class="fh-icon">🌙</div><div class="fh-temp">10°</div></div>
+        <div class="forecast-hour"><div class="fh-time">19:00</div><div class="fh-icon">🌙</div><div class="fh-temp">9°</div></div>
+        <div class="forecast-hour"><div class="fh-time">20:00</div><div class="fh-icon">🌙</div><div class="fh-temp">8°</div></div>
+        <div class="forecast-hour"><div class="fh-time">21:00</div><div class="fh-icon">🌙</div><div class="fh-temp">7°</div></div>
+      </div>
+
+      <!-- Map -->
+      <div class="sec-head sh-b"><h2>🗺️ Live Weather Map</h2></div>
+      <div class="weather-map">
+        <div class="weather-map-text">🌍 Interactive Map</div>
+        <div class="weather-map-sub">Live radar & satellite data · Powered by Open-Meteo<br>
+          <a href="https://embed.windy.com" target="_blank" style="color:var(--b);font-size:12px;margin-top:6px;display:inline-block;">Open Full Map →</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="weather-sidebar">
+
+      <!-- 7-day forecast -->
+      <div class="widget">
+        <div class="widget-title">📅 7-Day Forecast — London</div>
+        <div class="seven-day" id="sevenDay">
+          <div class="day-row"><span class="day-name">MON</span><span class="day-icon">🌧️</span><div class="day-bar-wrap"><div class="day-bar" style="width:40%"></div></div><span class="day-temps"><span class="day-hi">11°</span><span class="day-lo">7°</span></span></div>
+          <div class="day-row"><span class="day-name">TUE</span><span class="day-icon">⛅</span><div class="day-bar-wrap"><div class="day-bar" style="width:55%"></div></div><span class="day-temps"><span class="day-hi">13°</span><span class="day-lo">8°</span></span></div>
+          <div class="day-row"><span class="day-name">WED</span><span class="day-icon">🌤️</span><div class="day-bar-wrap"><div class="day-bar" style="width:70%"></div></div><span class="day-temps"><span class="day-hi">15°</span><span class="day-lo">9°</span></span></div>
+          <div class="day-row"><span class="day-name">THU</span><span class="day-icon">☀️</span><div class="day-bar-wrap"><div class="day-bar" style="width:85%"></div></div><span class="day-temps"><span class="day-hi">17°</span><span class="day-lo">10°</span></span></div>
+          <div class="day-row"><span class="day-name">FRI</span><span class="day-icon">⛅</span><div class="day-bar-wrap"><div class="day-bar" style="width:60%"></div></div><span class="day-temps"><span class="day-hi">14°</span><span class="day-lo">9°</span></span></div>
+          <div class="day-row"><span class="day-name">SAT</span><span class="day-icon">🌧️</span><div class="day-bar-wrap"><div class="day-bar" style="width:35%"></div></div><span class="day-temps"><span class="day-hi">12°</span><span class="day-lo">8°</span></span></div>
+          <div class="day-row"><span class="day-name">SUN</span><span class="day-icon">☀️</span><div class="day-bar-wrap"><div class="day-bar" style="width:90%"></div></div><span class="day-temps"><span class="day-hi">18°</span><span class="day-lo">11°</span></span></div>
+        </div>
+      </div>
+
+      <!-- Air Quality -->
+      <div class="widget">
+        <div class="widget-title">🌬️ Air Quality Index</div>
+        <div class="aqi-display">
+          <div class="aqi-num aqi-good" id="aqiNum">42</div>
+          <div class="aqi-label" id="aqiLabel">Good ✅</div>
+          <div class="aqi-bar"><div class="aqi-marker" id="aqiMarker" style="left:17%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:10px;"><span>Good</span><span>Moderate</span><span>Unhealthy</span></div>
+          <div class="aqi-desc" id="aqiDesc">Air quality is satisfactory. Outdoor activities are safe for all groups.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <div class="wc-stat"><div class="wc-stat-label">PM2.5</div><div class="wc-stat-val" style="color:var(--g);" id="pm25">12 µg</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">PM10</div><div class="wc-stat-val" style="color:var(--g);" id="pm10">22 µg</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">O₃</div><div class="wc-stat-val" style="color:var(--b);" id="ozone">48 µg</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">NO₂</div><div class="wc-stat-val" style="color:var(--y);" id="no2">18 µg</div></div>
+        </div>
+      </div>
+
+      <!-- Climate News -->
+      <div class="widget">
+        <div class="widget-title">🌿 Climate News</div>
+        <div class="climate-feed" id="climateNews">
+          <a class="cf-item" href="#"><div class="cf-icon">🌡️</div><div><div class="cf-title">Loading climate headlines...</div><div class="cf-meta">HMM Climate Desk</div></div></a>
+        </div>
+      </div>
+
+      <!-- Sun info -->
+      <div class="widget" style="background:linear-gradient(135deg,#1a0f00,#0a0800);border-color:rgba(255,214,10,0.2);">
+        <div class="widget-title" style="color:var(--y);">☀️ Sun & Moon — London</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="text-align:center;padding:12px;background:rgba(255,214,10,0.07);border-radius:12px;">
+            <div style="font-size:28px;margin-bottom:4px;">🌅</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Sunrise</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--y);" id="sunrise">6:24 AM</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(255,107,0,0.07);border-radius:12px;">
+            <div style="font-size:28px;margin-bottom:4px;">🌇</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Sunset</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--o);" id="sunset">6:18 PM</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:12px;background:rgba(255,255,255,0.03);border-radius:10px;text-align:center;">
+          <span style="font-size:11px;color:var(--muted);">Day Length: </span>
+          <span style="font-weight:700;font-size:13px;" id="dayLength">11h 54m</span>
+          <span style="font-size:18px;margin-left:6px;" id="moonPhase">🌔</span>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-rainbow"></div>
+    <div class="footer-bottom">
+      <span>© 2026 Highly Matured Memes · HMM Weather. Live data via Open-Meteo API (free & open source).</span>
+      <span>🌍 Updated every 10 minutes</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── WEATHER DATA via Open-Meteo (FREE, no API key needed) ──────────────────
+  const CITIES = {
+    uk: [
+      { name:'London',     country:'England, UK',    flag:'🇬🇧', lat:51.51, lon:-0.13,  cls:'wc-uk' },
+      { name:'Manchester', country:'England, UK',    flag:'🇬🇧', lat:53.48, lon:-2.24,  cls:'wc-uk' },
+      { name:'Edinburgh',  country:'Scotland, UK',   flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', lat:55.95, lon:-3.19,  cls:'wc-uk' },
+      { name:'Cardiff',    country:'Wales, UK',      flag:'🏴󠁧󠁢󠁷󠁬󠁳󠁿', lat:51.48, lon:-3.18,  cls:'wc-uk' },
+    ],
+    usa: [
+      { name:'New York',   country:'New York, USA',  flag:'🇺🇸', lat:40.71, lon:-74.01, cls:'wc-usa' },
+      { name:'Los Angeles',country:'California, USA',flag:'🇺🇸', lat:34.05, lon:-118.24,cls:'wc-usa' },
+      { name:'Chicago',    country:'Illinois, USA',  flag:'🇺🇸', lat:41.88, lon:-87.63, cls:'wc-usa' },
+      { name:'Miami',      country:'Florida, USA',   flag:'🇺🇸', lat:25.77, lon:-80.19, cls:'wc-usa' },
+    ],
+    eu: [
+      { name:'Paris',      country:'France',         flag:'🇫🇷', lat:48.85, lon:2.35,   cls:'wc-eu' },
+      { name:'Berlin',     country:'Germany',        flag:'🇩🇪', lat:52.52, lon:13.41,  cls:'wc-eu' },
+      { name:'Madrid',     country:'Spain',          flag:'🇪🇸', lat:40.42, lon:-3.70,  cls:'wc-eu' },
+      { name:'Rome',       country:'Italy',          flag:'🇮🇹', lat:41.90, lon:12.50,  cls:'wc-eu' },
+    ]
+  };
+
+  const WMO_ICONS = {
+    0:'☀️',1:'🌤️',2:'⛅',3:'☁️',
+    45:'🌫️',48:'🌫️',
+    51:'🌦️',53:'🌦️',55:'🌧️',
+    61:'🌧️',63:'🌧️',65:'🌧️',
+    71:'🌨️',73:'❄️',75:'❄️',
+    80:'🌦️',81:'🌧️',82:'⛈️',
+    95:'⛈️',96:'⛈️',99:'⛈️'
+  };
+  const WMO_DESC = {
+    0:'Clear Sky',1:'Mainly Clear',2:'Partly Cloudy',3:'Overcast',
+    45:'Foggy',48:'Icy Fog',
+    51:'Light Drizzle',53:'Drizzle',55:'Heavy Drizzle',
+    61:'Light Rain',63:'Rain',65:'Heavy Rain',
+    71:'Light Snow',73:'Snow',75:'Heavy Snow',
+    80:'Showers',81:'Heavy Showers',82:'Violent Showers',
+    95:'Thunderstorm',96:'Thunderstorm+Hail',99:'Severe Thunderstorm'
+  };
+
+  function getIcon(code) { return WMO_ICONS[code] || '🌡️'; }
+  function getDesc(code) { return WMO_DESC[code] || 'Unknown'; }
+
+  async function fetchWeather(city) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weathercode,apparent_temperature,precipitation&wind_speed_unit=mph&timezone=auto`;
+    const res = await fetch(url);
+    return await res.json();
+  }
+
+  function buildCard(city, data) {
+    const c = data.current;
+    const temp = Math.round(c.temperature_2m);
+    const feels = Math.round(c.apparent_temperature);
+    const humid = c.relative_humidity_2m;
+    const wind  = Math.round(c.wind_speed_10m);
+    const icon  = getIcon(c.weathercode);
+    const desc  = getDesc(c.weathercode);
+    return `
+      <div class="weather-card ${city.cls}">
+        <div class="wc-glow"></div>
+        <div class="wc-icon">${icon}</div>
+        <div class="wc-flag">${city.flag}</div>
+        <div class="wc-city">${city.name}</div>
+        <div class="wc-country">${city.country}</div>
+        <div class="wc-temp">${temp}°</div>
+        <div class="wc-desc">${desc}</div>
+        <div class="wc-meta">
+          <div class="wc-stat"><div class="wc-stat-label">Feels Like</div><div class="wc-stat-val">${feels}°C</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">Humidity</div><div class="wc-stat-val">${humid}%</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">Wind</div><div class="wc-stat-val">${wind} mph</div></div>
+          <div class="wc-stat"><div class="wc-stat-label">Rain</div><div class="wc-stat-val">${c.precipitation} mm</div></div>
+        </div>
+      </div>`;
+  }
+
+  async function loadRegion(region) {
+    const grid = document.getElementById(region + 'Grid');
+    if (!grid || grid.dataset.loaded) return;
+    const cities = CITIES[region];
+    try {
+      const results = await Promise.all(cities.map(c => fetchWeather(c)));
+      grid.innerHTML = cities.map((c,i) => buildCard(c, results[i])).join('');
+      grid.dataset.loaded = '1';
+
+      // Update ticker
+      const temps = cities.map((c,i) => `${c.name}: ${getIcon(results[i].current.weathercode)} ${Math.round(results[i].current.temperature_2m)}°C`).join(' · ');
+      updateTicker(region, temps);
+
+      // Update time label
+      const timeEl = document.getElementById(region + 'Time');
+      if (timeEl) timeEl.textContent = 'Updated: ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    } catch(e) {
+      grid.innerHTML = `<div style="color:var(--muted);padding:20px;grid-column:1/-1;text-align:center;">⚠️ Weather data temporarily unavailable. Please refresh.</div>`;
+    }
+  }
+
+  let tickerUpdates = {};
+  function updateTicker(region, text) {
+    tickerUpdates[region] = text;
+    const all = Object.values(tickerUpdates).join('   🌡️   ');
+    const ticker = document.getElementById('weatherTicker');
+    if (ticker) ticker.innerHTML = `<span>${all}</span><span>${all}</span>`;
+  }
+
+  // Load AQI from Open-Meteo air quality API
+  async function loadAQI() {
+    try {
+      const url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=51.51&longitude=-0.13&current=european_aqi,pm10,pm2_5,nitrogen_dioxide,ozone';
+      const res = await fetch(url);
+      const data = await res.json();
+      const aqi = data.current.european_aqi;
+      document.getElementById('aqiNum').textContent = aqi;
+      document.getElementById('pm25').textContent = Math.round(data.current.pm2_5) + ' µg';
+      document.getElementById('pm10').textContent = Math.round(data.current.pm10) + ' µg';
+      document.getElementById('ozone').textContent = Math.round(data.current.ozone) + ' µg';
+      document.getElementById('no2').textContent = Math.round(data.current.nitrogen_dioxide) + ' µg';
+      const pct = Math.min((aqi/300)*100, 100);
+      document.getElementById('aqiMarker').style.left = pct + '%';
+      const num = document.getElementById('aqiNum');
+      if (aqi < 50) { num.className='aqi-num aqi-good'; document.getElementById('aqiLabel').textContent='Good ✅'; document.getElementById('aqiDesc').textContent='Air quality is satisfactory. Outdoor activities safe for all.'; }
+      else if (aqi < 100) { num.className='aqi-num aqi-moderate'; document.getElementById('aqiLabel').textContent='Moderate ⚠️'; document.getElementById('aqiDesc').textContent='Air quality is acceptable. Sensitive individuals should limit outdoor activity.'; }
+      else { num.className='aqi-num aqi-bad'; document.getElementById('aqiLabel').textContent='Unhealthy 🚨'; document.getElementById('aqiDesc').textContent='Health effects possible for everyone. Limit outdoor exposure.'; }
+    } catch(e) {}
+  }
+
+  // Load sunrise/sunset
+  async function loadSunTimes() {
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=51.51&longitude=-0.13&daily=sunrise,sunset&timezone=Europe/London&forecast_days=1';
+      const res = await fetch(url);
+      const data = await res.json();
+      const rise = new Date(data.daily.sunrise[0]).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      const set  = new Date(data.daily.sunset[0]).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      const riseMs = new Date(data.daily.sunrise[0]).getTime();
+      const setMs  = new Date(data.daily.sunset[0]).getTime();
+      const diffH = Math.floor((setMs-riseMs)/3600000);
+      const diffM = Math.floor(((setMs-riseMs)%3600000)/60000);
+      document.getElementById('sunrise').textContent = rise;
+      document.getElementById('sunset').textContent  = set;
+      document.getElementById('dayLength').textContent = diffH + 'h ' + diffM + 'm';
+    } catch(e) {}
+  }
+
+  // Load climate news via RSS
+  async function loadClimateNews() {
+    const feed = document.getElementById('climateNews');
+    if (!feed) return;
+    const emojis = ['🌡️','🌊','🌿','♻️','☀️','❄️','🌪️'];
+    try {
+      const url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=climate+change+weather+environment&hl=en-GB&gl=GB&ceid=GB:en') + '&count=6';
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.items && data.items.length) {
+        feed.innerHTML = data.items.slice(0,6).map((item,i) => {
+          const title = item.title.replace(/ - [^-]+$/, '');
+          const source = item.title.includes(' - ') ? item.title.split(' - ').pop() : 'Climate';
+          const pub = new Date(item.pubDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+          return `<a class="cf-item" href="${item.link}" target="_blank" rel="noopener">
+            <div class="cf-icon">${emojis[i%emojis.length]}</div>
+            <div><div class="cf-title">${title}</div><div class="cf-meta">${source} · ${pub}</div></div>
+          </a>`;
+        }).join('');
+      }
+    } catch(e) {}
+  }
+
+  // Region tab switching
+  function showRegion(region, btn) {
+    document.querySelectorAll('.region-section').forEach(s => s.style.display='none');
+    document.querySelectorAll('.region-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('region-' + region).style.display = 'block';
+    btn.classList.add('active');
+    loadRegion(region);
+  }
+
+  // toggleTheme defined in head script
+    if (saved === 'light') {
+      document.body.classList.add('light-mode');
+      ['themeToggle','themeTogglePanel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('on');
+      });
+    }
+  })();
+
+  // Side panel
+  function togglePanel() {
+    const panel = document.getElementById('sidePanel');
+    const overlay = document.getElementById('panelOverlay');
+    const burger = document.getElementById('hamburger');
+    const isOpen = panel.classList.toggle('open');
+    overlay.style.display = isOpen ? 'block' : 'none';
+    setTimeout(() => { if (isOpen) overlay.classList.add('visible'); }, 10);
+    burger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  function closePanel() {
+    const panel = document.getElementById('sidePanel');
+    const overlay = document.getElementById('panelOverlay');
+    const burger = document.getElementById('hamburger');
+    overlay.classList.remove('visible');
+    setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    panel.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Last updated
+  document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) + ' · Auto-refreshes every 10 min';
+
+  // INIT
+  loadRegion('uk');
+  loadAQI();
+  loadSunTimes();
+  loadClimateNews();
+
+  // Refresh every 10 minutes
+  setInterval(() => {
+    Object.keys(CITIES).forEach(r => {
+      const grid = document.getElementById(r + 'Grid');
+      if (grid) delete grid.dataset.loaded;
+    });
+    const visible = document.querySelector('.region-section:not([style*="none"])');
+    if (visible) {
+      const region = visible.id.replace('region-','');
+      loadRegion(region);
+    }
+    loadAQI();
+  }, 600000);
+</script>
+</body>
+</html>
